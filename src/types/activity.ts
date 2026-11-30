@@ -10,10 +10,13 @@ export type ExpenseActivityItem = {
   title: string;
   user: ActivityUser;
   date: string;
+  dateISO: string;
   amountCents: number;
   currency: string;
   category?: string | null;
   badge?: string | null;
+  splitCount?: number;
+  includedMembers?: { id: string; name: string | null }[];
 };
 
 export type SettlementActivityItem = {
@@ -22,6 +25,7 @@ export type SettlementActivityItem = {
   title: string;
   user: ActivityUser | null;
   date: string;
+  dateISO: string;
   amountCents: number;
   currency: string;
 };

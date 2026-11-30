@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { HandCoins, Plus } from "lucide-react";
@@ -10,6 +11,7 @@ import { getAvatarColor } from "@/utils/avatar-color";
 import { AddExpenseDialog, SettleUpDialog } from "@/components/dialogs";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { GroupMemberInfo } from "@/types/group";
+import { AddMemberDialog } from "@/components/dialogs/AddMemberDialog";
 
 interface GeneralInfoProps {
   title: string;
@@ -20,6 +22,8 @@ interface GeneralInfoProps {
   currency: string;
   members: GroupMemberInfo[];
   loading?: boolean;
+  currentUserId?: string;
+  settlementSuggestions?: Array<{ fromUserId: string; fromUserName: string; toUserId: string; toUserName: string; amountCents: number }>;
 }
 
 export function GeneralInfo({
@@ -31,12 +35,16 @@ export function GeneralInfo({
   currency = "USD",
   members = [],
   loading = false,
+  currentUserId,
+  settlementSuggestions = [],
 }: Partial<GeneralInfoProps>) {
+  const router = useRouter();
+  const [expenseOpen, setExpenseOpen] = useState(false);
+  const [settlementOpen, setSettlementOpen] = useState(false);
+  const [memberOpen, setMemberOpen] = useState(false);
   if (loading) {
     return <GeneralInfoSkeleton />;
   }
-  const [expenseOpen, setExpenseOpen] = useState(false);
-  const [settlementOpen, setSettlementOpen] = useState(false);
 
   return (
     <div className="w-full bg-(--bg-base) text-(--text-primary) ">
@@ -115,11 +123,27 @@ export function GeneralInfo({
             <span className="ml-3 text-(--text-secondary)">
               {members.length} members
             </span>
+            <Button type="button" variant="outline" size="sm" aria-label="Add member" onClick={() => setMemberOpen(true)} className="ml-2 h-7 gap-1 border-(--text-dim)/50 bg-transparent px-2 text-xs text-(--text-primary)">
+              <Plus className="h-3.5 w-3.5" /> Add
+            </Button>
           </div>
         </div>
       </div>
-      <AddExpenseDialog open={expenseOpen} onOpenChange={setExpenseOpen} initialGroupId={groupId} />
-      <SettleUpDialog open={settlementOpen} onOpenChange={setSettlementOpen} />
+      <AddExpenseDialog
+        open={expenseOpen}
+        onOpenChange={setExpenseOpen}
+        initialGroupId={groupId}
+        onSaved={() => router.refresh()}
+      />
+      <SettleUpDialog
+        open={settlementOpen}
+        onOpenChange={setSettlementOpen}
+        initialGroupId={groupId}
+        currentUserId={currentUserId}
+        suggestions={settlementSuggestions}
+        onSaved={() => router.refresh()}
+      />
+      {groupId && <AddMemberDialog open={memberOpen} onOpenChange={setMemberOpen} groupId={groupId} onSaved={() => router.refresh()} />}
     </div>
   );
 }

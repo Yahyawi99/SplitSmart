@@ -1,89 +1,81 @@
-import React from "react";
-import { Card, CardContent } from "@/components/ui/card";
-import { ArrowDownLeft } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ArrowDownRight, ArrowUpRight, Users } from "lucide-react";
 import { formatCurrency } from "@/utils/currency";
+import { getInitials } from "@/utils/initials";
+import { getAvatarColor } from "@/utils/avatar-color";
+
+export interface GroupSummaryMember {
+  id: string;
+  name: string | null;
+  balanceCents: number;
+}
 
 interface BalanceCardProps {
-  balanceCents?: number;
-  amountPaidCents?: number;
-  shareCents?: number;
-  currency?: string;
-  description?: string;
+  totalSpentCents: number;
+  expenseCount: number;
+  members: GroupSummaryMember[];
+  currency: string;
+  currentUserId?: string;
   loading?: boolean;
 }
 
 export function BalanceCard({
-  balanceCents = 0,
-  amountPaidCents = 0,
-  shareCents = 0,
+  totalSpentCents = 0,
+  expenseCount = 0,
+  members = [],
   currency = "USD",
-  description = "others owe you across this group",
+  currentUserId,
   loading = false,
-}: BalanceCardProps) {
-  if (loading) {
-    return (
-      <Card className="w-full border border-(--text-dim)/50 bg-(--bg-sidebar) text-primary ring-0 rounded-xl">
-        <CardContent>
-          <div className="flex items-start gap-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-(--accent-green)/10 text-(--accent-green)">
-              <Skeleton className="h-5 w-5" />
-            </div>
-            <div>
-              <Skeleton className="h-4 w-24" />
-              <Skeleton className="h-6 w-48" />
-              <Skeleton className="h-3 w-64 mt-1" />
-            </div>
-          </div>
-
-          <div className="mt-6 grid grid-cols-2 gap-4 border-t border-(--text-dim)/25 pt-4">
-            <div>
-              <Skeleton className="h-3 w-24" />
-              <Skeleton className="h-4 w-32 mt-1" />
-            </div>
-            <div>
-              <Skeleton className="h-3 w-24" />
-              <Skeleton className="h-4 w-32 mt-1" />
-            </div>
+}: Partial<BalanceCardProps>) {
+  return (
+    <Card className="w-full overflow-hidden rounded-xl border border-(--text-dim)/50 bg-(--bg-sidebar) text-(--text-primary) ring-0">
+      {loading ? (
+        <CardContent className="space-y-5 p-5">
+          <Skeleton className="h-5 w-36" />
+          <Skeleton className="h-9 w-48" />
+          <Skeleton className="h-4 w-32" />
+          <div className="space-y-3 border-t border-(--text-dim)/25 pt-4">
+            {[1, 2, 3].map((key) => <Skeleton key={key} className="h-10 w-full" />)}
           </div>
         </CardContent>
-      </Card>
-    );
-  }
-
-  return (
-    <Card className="w-full border border-(--text-dim)/50 bg-(--bg-sidebar) text-primary ring-0 rounded-xl">
-      <CardContent>
-        <div className="flex items-start gap-4">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-(--accent-green)/10 text-(--accent-green)">
-            <ArrowDownLeft className="h-5 w-5" />
-          </div>
-          <div>
-            <p className="text-sm font-medium text-(--text-secondary)">
-              You are owed
-            </p>
-            <h2 className="text-3xl font-bold tracking-tight text-(--accent-green)">
-              {formatCurrency(balanceCents, currency)}
-            </h2>
-            <p className="mt-1 text-xs text-(--text-dim)">{description}</p>
-          </div>
-        </div>
-
-        <div className="mt-6 grid grid-cols-2 gap-4 border-t border-(--text-dim)/25 pt-4">
-          <div>
-            <p className="text-xs text-(--text-secondary)">You paid</p>
-            <p className="text-sm font-semibold text-primary">
-              {formatCurrency(amountPaidCents, currency)}
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-(--text-secondary)">Your share</p>
-            <p className="text-sm font-semibold text-primary">
-              {formatCurrency(shareCents, currency)}
-            </p>
-          </div>
-        </div>
-      </CardContent>
+      ) : (
+        <>
+          <CardHeader className="space-y-1 p-5 pb-4">
+            <CardTitle className="text-lg font-semibold">Group summary</CardTitle>
+            <p className="text-3xl font-bold tracking-tight">{formatCurrency(totalSpentCents, currency)}</p>
+            <p className="text-sm text-(--text-secondary)">Total spent · {expenseCount} {expenseCount === 1 ? "expense" : "expenses"}</p>
+          </CardHeader>
+          <CardContent className="px-5 pb-4">
+            <div className="space-y-1 border-t border-(--text-dim)/25 pt-3">
+              {members.length ? members.map((member) => {
+                const owes = member.balanceCents < 0;
+                const settled = member.balanceCents === 0;
+                const BalanceIcon = owes ? ArrowDownRight : ArrowUpRight;
+                return (
+                  <div key={member.id} className="flex items-center justify-between gap-3 rounded-lg px-1 py-2">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <Avatar className={`h-8 w-8 shrink-0 ${getAvatarColor(member.id)}`}>
+                        <AvatarFallback className="text-xs font-semibold text-white">{getInitials(member.name)}</AvatarFallback>
+                      </Avatar>
+                      <span className="truncate text-sm font-medium">{member.name || "Unknown member"}{member.id === currentUserId && <span className="text-(--text-secondary)"> (You)</span>}</span>
+                    </div>
+                    <span className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium ${settled ? "bg-(--bg-active) text-(--text-secondary)" : owes ? "bg-rose-500/10 text-rose-500" : "bg-emerald-500/10 text-emerald-500"}`}>
+                      {!settled && <BalanceIcon className="h-3.5 w-3.5" />}
+                      {formatCurrency(Math.abs(member.balanceCents), currency)}
+                    </span>
+                  </div>
+                );
+              }) : (
+                <div className="flex items-center gap-2 py-5 text-sm text-(--text-secondary)">
+                  <Users className="h-4 w-4" /> No active members yet.
+                </div>
+              )}
+            </div>
+          </CardContent>
+        </>
+      )}
     </Card>
   );
 }

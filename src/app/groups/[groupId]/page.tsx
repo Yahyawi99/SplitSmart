@@ -47,7 +47,7 @@ export default async function GroupPage({
       expenses: {
         include: {
           payer: true,
-          splits: true,
+          splits: { include: { user: { select: { name: true } } } },
         },
         orderBy: { date: "desc" },
       },
@@ -92,12 +92,31 @@ export default async function GroupPage({
     group?.currency ?? "USD"
   );
   const settlementCount = settlements.length;
+  const settlementHistory = settlements.map((settlement) => ({
+    ...settlement,
+    date: settlement.date.toISOString(),
+  }));
 
-  const balance = calculateUserBalance(
-    group?.expenses ?? [],
-    settlements,
-    session.user.id
-  );
+  const memberBalances = members.map((member) => ({
+    id: member.id,
+    name: member.name,
+    balanceCents: calculateUserBalance(
+      group?.expenses ?? [],
+      settlements,
+      member.id,
+    ).balanceCents,
+  }));
+  const debtors = memberBalances.filter((member) => member.balanceCents < 0).map((member) => ({ ...member, amountCents: -member.balanceCents }));
+  const creditors = memberBalances.filter((member) => member.balanceCents > 0).map((member) => ({ ...member, amountCents: member.balanceCents }));
+  const settlementSuggestions: Array<{ fromUserId: string; fromUserName: string; toUserId: string; toUserName: string; amountCents: number }> = [];
+  let debtorIndex = 0; let creditorIndex = 0;
+  while (debtorIndex < debtors.length && creditorIndex < creditors.length) {
+    const amountCents = Math.min(debtors[debtorIndex].amountCents, creditors[creditorIndex].amountCents);
+    if (amountCents > 0) settlementSuggestions.push({ fromUserId: debtors[debtorIndex].id, fromUserName: debtors[debtorIndex].name ?? "Unknown member", toUserId: creditors[creditorIndex].id, toUserName: creditors[creditorIndex].name ?? "Unknown member", amountCents });
+    debtors[debtorIndex].amountCents -= amountCents; creditors[creditorIndex].amountCents -= amountCents;
+    if (debtors[debtorIndex].amountCents === 0) debtorIndex++;
+    if (creditors[creditorIndex].amountCents === 0) creditorIndex++;
+  }
 
   return (
     <div className="w-full relative">
@@ -119,6 +138,8 @@ export default async function GroupPage({
             expenseCount={expenseCount}
             currency={group.currency}
             members={members}
+            currentUserId={session.user.id}
+            settlementSuggestions={settlementSuggestions}
             loading={!group || !membership?.active}
           />
 
@@ -128,16 +149,21 @@ export default async function GroupPage({
                 items={allItems}
                 expenseCount={expenseCount}
                 settlementCount={settlementCount}
+                groupId={group.id}
               />
-              <GroupSettlementsCard />
+              <GroupSettlementsCard
+                settlements={settlementHistory}
+                currency={group.currency}
+              />
             </div>
 
             <div className="h-fit grid grid-cols-1 gap-3 xl:col-span-1">
               <BalanceCard
-                balanceCents={balance.balanceCents}
-                amountPaidCents={balance.amountPaidCents}
-                shareCents={balance.shareCents}
+                totalSpentCents={totalSpentCents}
+                expenseCount={expenseCount}
+                members={memberBalances}
                 currency={group.currency}
+                currentUserId={session.user.id}
               />
               <SuggestedSettlementsCard />
             </div>

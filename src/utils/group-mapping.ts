@@ -21,7 +21,7 @@ export function mapGroupToActivityItems(
     date: Date;
     payerId: string;
     payer: { name: string | null };
-    splits: readonly { userId: string; owedCents: number }[];
+    splits: readonly { userId: string; owedCents: number; user: { name: string | null } }[];
   }[],
   settlements: readonly {
     id: string;
@@ -45,10 +45,13 @@ export function mapGroupToActivityItems(
       initials: getInitials(e.payer.name),
     },
     date: formatDate(e.date),
+    dateISO: e.date.toISOString().slice(0, 10),
     amountCents: e.amountCents,
     currency: e.currency,
     category: e.category,
     badge: e.splitType,
+    splitCount: e.splits.length,
+    includedMembers: e.splits.map((split) => ({ id: split.userId, name: split.user.name })),
   }));
 
   const settlementItems: ActivityItem[] = settlements.map((s) => ({
@@ -61,12 +64,13 @@ export function mapGroupToActivityItems(
       initials: getInitials(s.fromUserName),
     },
     date: formatDate(s.date),
+    dateISO: s.date.toISOString().slice(0, 10),
     amountCents: s.amountCents,
     currency: groupCurrency,
   }));
 
   return [...expenseItems, ...settlementItems].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+    (a, b) => b.dateISO.localeCompare(a.dateISO),
   );
 }
 

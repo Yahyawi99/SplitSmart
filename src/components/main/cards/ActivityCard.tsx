@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -11,11 +15,13 @@ import {
   ShoppingCart,
   Handshake,
   ChevronRight,
+  ChevronDown,
 } from "lucide-react";
 import { formatCurrency } from "@/utils/currency";
 import { getInitials } from "@/utils/initials";
 import { getAvatarColor } from "@/utils/avatar-color";
 import type { ActivityItem } from "@/types/activity";
+import { AddExpenseDialog } from "@/components/dialogs";
 
 const ACTIVITY_ICONS: Record<string, React.ElementType> = {
   "Convenience store runs (accumulated)": ShoppingCart,
@@ -40,6 +46,7 @@ interface ActivityCardProps {
   expenseCount: number;
   settlementCount: number;
   loading?: boolean;
+  groupId?: string;
 }
 
 export function ActivityCard({
@@ -47,7 +54,32 @@ export function ActivityCard({
   expenseCount = 0,
   settlementCount = 0,
   loading = false,
+  groupId,
 }: Partial<ActivityCardProps>) {
+  const router = useRouter();
+  const [categoryFilter, setCategoryFilter] = useState("");
+  const [payerFilter, setPayerFilter] = useState("");
+  const [includesFilter, setIncludesFilter] = useState("");
+  const [fromDate, setFromDate] = useState("");
+  const [toDate, setToDate] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [expenseOpen, setExpenseOpen] = useState(false);
+  const expenseItems = items.filter((item) => item.type === "expense");
+  const categories = [...new Set(expenseItems.map((item) => item.category).filter((value): value is string => Boolean(value)))].sort();
+  const payers = [...new Map(items.flatMap((item) => item.user ? [[item.user.id, item.user.name || "Unknown member"]] : []).map(([id, name]) => [id, { id, name }])).values()];
+  const includedMembers = [...new Map(expenseItems.flatMap((item) => item.type === "expense" ? item.includedMembers ?? [] : []).map((member) => [member.id, member])).values()]
+    .sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+  const filteredItems = items.filter((item) => {
+    if (fromDate && item.dateISO < fromDate) return false;
+    if (toDate && item.dateISO > toDate) return false;
+    if (payerFilter && item.user?.id !== payerFilter) return false;
+    if (categoryFilter && (item.type !== "expense" || item.category !== categoryFilter)) return false;
+    if (includesFilter && (item.type !== "expense" || !item.includedMembers?.some((member) => member.id === includesFilter))) return false;
+    return true;
+  });
+  const selectClassName = "h-9 w-full appearance-none rounded-lg border border-(--text-dim)/50 bg-(--bg-active) px-3 pr-9 text-xs text-(--text-primary) outline-none transition focus:border-[#fb923c] focus:ring-2 focus:ring-[#fb923c]/20";
+  const dateClassName = "h-9 w-full min-w-0 rounded-lg border border-(--text-dim)/50 bg-(--bg-active) px-3 text-xs text-(--text-primary) outline-none transition focus:border-[#fb923c] focus:ring-2 focus:ring-[#fb923c]/20 [color-scheme:light] dark:[color-scheme:dark]";
+  const filterCount = [categoryFilter, payerFilter, includesFilter, fromDate, toDate].filter(Boolean).length;
   if (loading) {
     return (
       <Card className="w-full bg-(--bg-sidebar) border border-(--text-dim)/50 text-primary ring-0 rounded-xl ">
@@ -132,9 +164,11 @@ export function ActivityCard({
               variant="outline"
               size="sm"
               className="bg-(--bg-active) border-(--text-dim)/50  text-(--text-secondary) gap-2 h-9 px-4 cursor-pointer"
+              onClick={() => setFiltersOpen((open) => !open)}
+              aria-expanded={filtersOpen}
             >
               <SlidersHorizontal className="h-4 w-4" />
-              Filters
+              Filters{filterCount > 0 ? ` (${filterCount})` : ""}
             </Button>
             <div>
               <CardTitle className="text-2xl font-bold text-primary">
@@ -147,7 +181,8 @@ export function ActivityCard({
           </div>
           <Button
             size="sm"
-            className="bg-(--accent-btn) hover:bg-(--accent-btn-hover)/75 text-primary gap-2 h-10 px-5 rounded-lg text-sm font-semibold cursor-pointer"
+            className="bg-[#fb923c] hover:bg-[#fdab68] text-[#1a1208] gap-2 h-10 px-5 rounded-lg text-sm font-semibold cursor-pointer"
+            onClick={() => setExpenseOpen(true)}
           >
             <Plus className="h-4 w-4" />
             New expense
@@ -155,18 +190,50 @@ export function ActivityCard({
         </div>
       </CardHeader>
 
+      {filtersOpen && (
+        <div className="grid grid-cols-2 gap-2.5 border-b border-(--text-dim)/25 px-5 py-4 sm:grid-cols-3 xl:grid-cols-5" role="group" aria-label="Filter activity">
+          <label className="min-w-0 space-y-1.5 text-xs font-medium text-(--text-secondary)">
+            <span>Category</span>
+            <span className="relative block"><select className={selectClassName} value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)}>
+              <option value="">All categories</option>{categories.map((category) => <option key={category} value={category}>{category}</option>)}
+            </select><ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-(--text-muted)" /></span>
+          </label>
+          <label className="min-w-0 space-y-1.5 text-xs font-medium text-(--text-secondary)">
+            <span>Paid by</span>
+            <span className="relative block"><select className={selectClassName} value={payerFilter} onChange={(event) => setPayerFilter(event.target.value)}>
+              <option value="">Anyone</option>{payers.map((payer) => <option key={payer.id} value={payer.id}>{payer.name}</option>)}
+            </select><ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-(--text-muted)" /></span>
+          </label>
+          <label className="min-w-0 space-y-1.5 text-xs font-medium text-(--text-secondary)">
+            <span>Includes</span>
+            <span className="relative block"><select className={selectClassName} value={includesFilter} onChange={(event) => setIncludesFilter(event.target.value)}>
+              <option value="">Anyone</option>{includedMembers.map((member) => <option key={member.id} value={member.id}>{member.name || "Unknown member"}</option>)}
+            </select><ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-(--text-muted)" /></span>
+          </label>
+          <label className="min-w-0 space-y-1.5 text-xs font-medium text-(--text-secondary)">
+            <span>From</span><input aria-label="From date" className={dateClassName} type="date" value={fromDate} max={toDate || undefined} onChange={(event) => setFromDate(event.target.value)} />
+          </label>
+          <label className="min-w-0 space-y-1.5 text-xs font-medium text-(--text-secondary)">
+            <span>To</span><input aria-label="To date" className={dateClassName} type="date" value={toDate} min={fromDate || undefined} onChange={(event) => setToDate(event.target.value)} />
+          </label>
+        </div>
+      )}
+
       <CardContent className="p-0">
         <div className="divide-y divide-(--bg-active)">
-          {items.map((item) => {
+          {filteredItems.length === 0 ? (
+            <p className="px-5 py-10 text-center text-sm text-(--text-secondary)">{filterCount ? "No activity matches these filters." : "No activity yet."}</p>
+          ) : filteredItems.map((item) => {
             const Icon = resolveIcon(item.title);
             const isSettlement = item.type === "settlement";
             const user = item.user;
 
             return (
-              <div
+              <details
                 key={item.id}
-                className="flex items-center justify-between p-5 gap-4 hover:bg-(--accent-btn)/15 cursor-pointer transition-colors"
+                className="group transition-colors open:bg-(--bg-active)/50"
               >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 transition-colors hover:bg-(--bg-active)/60 [&::-webkit-details-marker]:hidden">
                 <div className="flex items-center gap-4 flex-1 min-w-0">
                   <div
                     className={`flex h-12 w-12 items-center justify-center rounded-xl border border-(--text-dim)/50 bg-(--bg-surface) ${
@@ -224,19 +291,27 @@ export function ActivityCard({
                   >
                     {formatCurrency(item.amountCents, item.currency)}
                   </span>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8 cursor-pointer text-(--text-muted) hover:bg-transparent hover:text-(--text-primary)"
-                  >
-                    <ChevronRight className="h-5 w-5" />
-                  </Button>
+                  <span className="flex h-8 w-8 items-center justify-center text-(--text-muted)">
+                    <ChevronRight className="h-5 w-5 transition-transform group-open:rotate-90" />
+                  </span>
                 </div>
-              </div>
+                </summary>
+                <div className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-(--text-dim)/20 px-5 py-4 pl-[5.5rem] text-sm sm:grid-cols-3">
+                  <div><p className="text-xs text-(--text-muted)">Type</p><p className="mt-1 text-(--text-primary)">{isSettlement ? "Settlement" : "Expense"}</p></div>
+                  <div><p className="text-xs text-(--text-muted)">Date</p><p className="mt-1 text-(--text-primary)">{item.date}</p></div>
+                  {item.type === "expense" && <>
+                    <div><p className="text-xs text-(--text-muted)">Category</p><p className="mt-1 capitalize text-(--text-primary)">{item.category || "Uncategorized"}</p></div>
+                    <div><p className="text-xs text-(--text-muted)">Split method</p><p className="mt-1 capitalize text-(--text-primary)">{item.badge || "Equal"}</p></div>
+                    <div><p className="text-xs text-(--text-muted)">Shared with</p><p className="mt-1 text-(--text-primary)">{item.splitCount ?? 0} members</p></div>
+                    <div className="col-span-2 sm:col-span-3"><p className="text-xs text-(--text-muted)">Included members</p><div className="mt-2 flex flex-wrap gap-2">{item.includedMembers?.length ? item.includedMembers.map((member) => <span key={member.id} className="inline-flex items-center gap-1.5 rounded-full border border-(--text-dim)/30 bg-(--bg-sidebar) px-2.5 py-1 text-xs text-(--text-primary)"><Avatar className={`h-5 w-5 ${getAvatarColor(member.id)}`}><AvatarFallback className="text-[9px] font-semibold text-white">{getInitials(member.name)}</AvatarFallback></Avatar>{member.name || "Unknown member"}</span>) : <span className="text-(--text-primary)">No members listed</span>}</div></div>
+                  </>}
+                </div>
+              </details>
             );
           })}
         </div>
       </CardContent>
+      {groupId && <AddExpenseDialog open={expenseOpen} onOpenChange={setExpenseOpen} initialGroupId={groupId} onSaved={() => router.refresh()} />}
     </Card>
   );
 }
