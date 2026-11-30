@@ -6,6 +6,7 @@ import {
   GeneralInfo,
   ActivityCard,
   BalanceCard,
+  GroupSummaryCard,
   GroupSettlementsCard,
   SuggestedSettlementsCard,
   MemberContributionChart,
@@ -106,6 +107,7 @@ export default async function GroupPage({
       member.id,
     ).balanceCents,
   }));
+  const currentUserBalance = calculateUserBalance(group?.expenses ?? [], settlements, session.user.id);
   const debtors = memberBalances.filter((member) => member.balanceCents < 0).map((member) => ({ ...member, amountCents: -member.balanceCents }));
   const creditors = memberBalances.filter((member) => member.balanceCents > 0).map((member) => ({ ...member, amountCents: member.balanceCents }));
   const settlementSuggestions: Array<{ fromUserId: string; fromUserName: string; toUserId: string; toUserName: string; amountCents: number }> = [];
@@ -159,6 +161,13 @@ export default async function GroupPage({
 
             <div className="h-fit grid grid-cols-1 gap-3 xl:col-span-1">
               <BalanceCard
+                balanceCents={currentUserBalance.balanceCents}
+                amountPaidCents={currentUserBalance.amountPaidCents}
+                shareCents={currentUserBalance.shareCents}
+                currency={group.currency}
+                description={currentUserBalance.balanceCents < 0 ? "you owe across this group" : "others owe you across this group"}
+              />
+              <GroupSummaryCard
                 totalSpentCents={totalSpentCents}
                 expenseCount={expenseCount}
                 members={memberBalances}
