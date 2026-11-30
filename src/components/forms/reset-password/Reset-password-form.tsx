@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { resetPassword } from "@/lib/auth-client";
+import { updatePassword } from "@/services/auth/auth-service";
 
 export default function ResetPasswordForm() {
   const [newPassword, setNewPassword] = useState("");
@@ -45,7 +45,7 @@ export default function ResetPasswordForm() {
     setIsSubmitting(true);
 
     try {
-      await resetPassword(
+      await updatePassword(
         {
           newPassword,
           token,

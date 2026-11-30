@@ -5,6 +5,11 @@ export type GroupListItem = {
   balanceCents: number;
 };
 
+export type GroupMemberOption = {
+  id: string;
+  name: string;
+};
+
 export type GroupsResponse = {
   groups: GroupListItem[];
   hasMore: boolean;
@@ -12,6 +17,12 @@ export type GroupsResponse = {
 
 export type CreateGroupInput = {
   creatorId: string;
+  name: string;
+  description?: string | null;
+  currency: string;
+};
+
+export type CreateGroupRequest = {
   name: string;
   description?: string | null;
   currency: string;

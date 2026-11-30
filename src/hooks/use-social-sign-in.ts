@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { signIn } from "@/lib/auth-client";
+import { signInWithSocialProvider } from "@/services/auth/auth-service";
 
 type SocialProvider = "Google" | "Github";
 
@@ -15,7 +15,7 @@ export function useSocialSignIn(onStart?: () => void) {
     onStart?.();
 
     try {
-      const { error: socialSignInError } = await signIn.social({
+      const { error: socialSignInError } = await signInWithSocialProvider({
         provider: provider === "Google" ? "google" : "github",
         callbackURL: "/groups",
         requestSignUp: true,

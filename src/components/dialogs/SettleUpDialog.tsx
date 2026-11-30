@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import axios from "axios";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,15 +13,11 @@ import {
 } from "@/components/ui/dialog";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { fetchGroups } from "@/services/groups/fetch-groups";
-import type { GroupListItem } from "@/types/group";
-import {
-  dialogContentClass,
-  dialogErrorClass,
-  dialogFieldClass,
-  dialogPrimaryButtonClass,
-  fetchGroupMembers,
-  type GroupMemberOption,
-} from "./dialog-styles";
+import { fetchGroupMembers } from "@/services/groups/fetch-group-members";
+import { createSettlementRequest } from "@/services/settlements/create-settlement";
+import { getApiErrorMessage } from "@/utils/api-error";
+import { getLocalDateInputValue } from "@/utils/date";
+import type { GroupListItem, GroupMemberOption } from "@/types/group";
 import { Loader2 } from "lucide-react";
 
 interface SettleUpDialogProps {
@@ -30,12 +25,6 @@ interface SettleUpDialogProps {
   onOpenChange: (open: boolean) => void;
   onSaved?: () => void;
 }
-
-const today = () => {
-  const date = new Date();
-  date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
-  return date.toISOString().slice(0, 10);
-};
 
 export function SettleUpDialog({
   open,
@@ -49,7 +38,7 @@ export function SettleUpDialog({
   const [toUserId, setToUserId] = useState("");
   const [amount, setAmount] = useState("");
   const [note, setNote] = useState("");
-  const [date, setDate] = useState(today);
+  const [date, setDate] = useState(getLocalDateInputValue);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -108,7 +97,7 @@ export function SettleUpDialog({
   async function confirmSettlement() {
     setLoading(true);
     try {
-      await axios.post("/api/settlements", {
+      await createSettlementRequest({
         groupId,
         fromUserId,
         toUserId,
@@ -122,11 +111,7 @@ export function SettleUpDialog({
       setAmount("");
       setNote("");
     } catch (submitError: unknown) {
-      setError(
-        axios.isAxiosError(submitError)
-          ? (submitError.response?.data?.error ?? "Could not record settlement")
-          : "Could not record settlement",
-      );
+      setError(getApiErrorMessage(submitError, "Could not record settlement"));
     } finally {
       setLoading(false);
     }
@@ -136,7 +121,7 @@ export function SettleUpDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={dialogContentClass}>
+      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-xl border border-(--text-dim)/50 bg-(--bg-sidebar) p-6 text-(--text-primary) ring-0 sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Settle up</DialogTitle>
           <DialogDescription>
@@ -151,7 +136,7 @@ export function SettleUpDialog({
             </Label>
             <select
               id="settlement-group"
-              className={dialogFieldClass}
+              className="h-10 w-full rounded-md border border-(--text-dim)/50 bg-(--bg-base) px-3 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus-visible:border-(--accent-btn) focus-visible:ring-0"
               value={groupId}
               onChange={(event) => setGroupId(event.target.value)}
               required
@@ -171,7 +156,7 @@ export function SettleUpDialog({
               </Label>
               <select
                 id="settlement-from"
-                className={dialogFieldClass}
+                className="h-10 w-full rounded-md border border-(--text-dim)/50 bg-(--bg-base) px-3 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus-visible:border-(--accent-btn) focus-visible:ring-0"
                 value={fromUserId}
                 onChange={(event) => setFromUserId(event.target.value)}
                 required
@@ -190,7 +175,7 @@ export function SettleUpDialog({
               </Label>
               <select
                 id="settlement-to"
-                className={dialogFieldClass}
+                className="h-10 w-full rounded-md border border-(--text-dim)/50 bg-(--bg-base) px-3 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus-visible:border-(--accent-btn) focus-visible:ring-0"
                 value={toUserId}
                 onChange={(event) => setToUserId(event.target.value)}
                 required
@@ -213,7 +198,7 @@ export function SettleUpDialog({
               </Label>
               <Input
                 id="settlement-amount"
-                className={dialogFieldClass}
+                className="h-10 w-full rounded-md border border-(--text-dim)/50 bg-(--bg-base) px-3 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus-visible:border-(--accent-btn) focus-visible:ring-0"
                 type="number"
                 min="0.01"
                 step="0.01"
@@ -229,7 +214,7 @@ export function SettleUpDialog({
               </Label>
               <Input
                 id="settlement-date"
-                className={dialogFieldClass}
+                className="h-10 w-full rounded-md border border-(--text-dim)/50 bg-(--bg-base) px-3 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus-visible:border-(--accent-btn) focus-visible:ring-0"
                 type="date"
                 value={date}
                 onChange={(event) => setDate(event.target.value)}
@@ -241,20 +226,20 @@ export function SettleUpDialog({
             <Label htmlFor="settlement-note">Note</Label>
             <Input
               id="settlement-note"
-              className={dialogFieldClass}
+              className="h-10 w-full rounded-md border border-(--text-dim)/50 bg-(--bg-base) px-3 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus-visible:border-(--accent-btn) focus-visible:ring-0"
               value={note}
               onChange={(event) => setNote(event.target.value)}
               maxLength={160}
             />
           </div>
           {error && (
-            <p role="alert" className={dialogErrorClass}>
+            <p role="alert" className="rounded-md border border-(--accent-red)/30 bg-(--accent-red)/10 p-3 text-sm text-(--accent-red-hover)">
               {error}
             </p>
           )}
           <Button
             type="submit"
-            className={dialogPrimaryButtonClass}
+            className="h-10 w-full rounded-lg bg-(--accent-btn) text-(--text-primary) hover:bg-(--accent-btn-hover)/80"
             disabled={
               loading ||
               groups.length === 0 ||

@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { requestPasswordReset } from "@/lib/auth-client";
+import { sendPasswordResetLink } from "@/services/auth/auth-service";
 
 export default function ForgotPasswordForm() {
   const [email, setEmail] = useState("");
@@ -27,7 +27,7 @@ export default function ForgotPasswordForm() {
     setMessage(null);
     setIsSuccess(false);
     try {
-      await requestPasswordReset(
+      await sendPasswordResetLink(
         {
           email,
           redirectTo: "/auth/reset-password",

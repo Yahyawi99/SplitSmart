@@ -4,9 +4,6 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "@wrksz/themes/client";
 import {
-  Monitor,
-  Moon,
-  Sun,
   User,
   Layout,
   Sparkles,
@@ -23,14 +20,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useAuth } from "@/context/AuthProvider";
-import { updateUser } from "@/lib/auth-client";
-import { dialogContentClass } from "./dialog-styles";
-
-const themeOptions = [
-  { value: "system", label: "System", Icon: Monitor },
-  { value: "light", label: "Light", Icon: Sun },
-  { value: "dark", label: "Dark", Icon: Moon },
-] as const;
+import { updateUserProfile } from "@/services/auth/auth-service";
+import { themeOptions } from "@/constants/theme-options";
 
 type SettingsTab = "general" | "user";
 
@@ -91,7 +82,7 @@ export function SettingsDialog({
     setError(null);
 
     try {
-      const { error: updateError } = await updateUser({
+      const { error: updateError } = await updateUserProfile({
         name: name.trim(),
         image: image.trim() || null,
       });
@@ -117,7 +108,7 @@ export function SettingsDialog({
         onOpenChange(val);
       }}
     >
-      <DialogContent className={dialogContentClass}>
+      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-xl border border-(--text-dim)/50 bg-(--bg-sidebar) p-6 text-(--text-primary) ring-0 sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Settings</DialogTitle>
           <DialogDescription>

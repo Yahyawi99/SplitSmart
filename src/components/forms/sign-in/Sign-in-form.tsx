@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { emailOtp, signIn } from "@/lib/auth-client";
+import { sendVerificationCode, signInWithEmail } from "@/services/auth/auth-service";
 import { wait } from "@/utils/wait";
 import Link from "next/link";
 import AuthOptionsSelector from "../sign-up/AuthOptionsSelector";
@@ -47,7 +47,7 @@ export default function SignInForm() {
       return;
     }
     try {
-      await signIn.email(
+      await signInWithEmail(
         {
           email,
           password,
@@ -64,7 +64,7 @@ export default function SignInForm() {
                 "Sign in successful! Redirecting to email verification...",
               );
               try {
-                await emailOtp.sendVerificationOtp({
+                await sendVerificationCode({
                   email: email,
                   type: "email-verification",
                 });

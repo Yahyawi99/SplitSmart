@@ -13,7 +13,8 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { emailOtp, useSession } from "@/lib/auth-client";
+import { useSession } from "@/lib/auth-client";
+import { sendVerificationCode, verifyEmailCode } from "@/services/auth/auth-service";
 import { wait } from "@/utils/wait";
 
 const RESEND_COOLDOWN_SECONDS = 180;
@@ -56,7 +57,7 @@ export default function VerifyEmailForm() {
       return;
     }
     try {
-      const { error: otpError } = await emailOtp.verifyEmail({
+      const { error: otpError } = await verifyEmailCode({
         email: email,
         otp: otp,
       });
@@ -93,7 +94,7 @@ export default function VerifyEmailForm() {
       setError(null);
       setSuccessMessage("Resending code...");
 
-      const { error: otpError } = await emailOtp.sendVerificationOtp({
+      const { error: otpError } = await sendVerificationCode({
         email,
         type: "email-verification",
       });

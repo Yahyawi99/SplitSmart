@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { emailOtp, signUp } from "@/lib/auth-client";
+import { registerWithEmail, sendVerificationCode } from "@/services/auth/auth-service";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -66,7 +66,7 @@ export default function SignUpForm() {
     }
 
     try {
-      const { error: signUpError } = await signUp.email({
+      const { error: signUpError } = await registerWithEmail({
         name: yourName,
         email: yourEmail,
         password,
@@ -80,7 +80,7 @@ export default function SignUpForm() {
         return;
       }
 
-      const { error: otpError } = await emailOtp.sendVerificationOtp({
+      const { error: otpError } = await sendVerificationCode({
         email: yourEmail,
         type: "email-verification",
       });

@@ -20,11 +20,6 @@ import {
 } from "@/components/ui/select";
 import { createGroup } from "@/services/groups/create-group";
 import { CURRENCIES } from "@/constants/currency";
-import {
-  dialogContentClass,
-  dialogErrorClass,
-  dialogPrimaryButtonClass,
-} from "./dialog-styles";
 
 interface CreateGroupDialogProps {
   open: boolean;
@@ -49,7 +44,6 @@ export function CreateGroupDialog({
     setLoading(true);
     try {
       const group = await createGroup({
-        creatorId: "",
         name,
         description: description || null,
         currency,
@@ -72,13 +66,14 @@ export function CreateGroupDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={dialogContentClass}>
+      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-xl border border-(--text-dim)/50 bg-(--bg-sidebar) p-6 text-(--text-primary) ring-0 sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Create new group</DialogTitle>
           <DialogDescription>
             Set up a group to track shared expenses.
           </DialogDescription>
         </DialogHeader>
+
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="group-name" className="flex items-center gap-1">
@@ -87,6 +82,7 @@ export function CreateGroupDialog({
             </Label>
             <Input
               id="group-name"
+              className="h-10 w-full min-w-0 flex-1 rounded-md border border-(--text-dim)/50 bg-(--bg-base) px-3 text-sm font-mono text-(--text-primary) placeholder:text-(--text-muted) focus-visible:border-(--accent-btn) focus-visible:ring-0"
               value={name}
               onChange={(event) => setName(event.target.value)}
               required
@@ -98,6 +94,7 @@ export function CreateGroupDialog({
             <Label htmlFor="group-description">Description</Label>
             <Input
               id="group-description"
+              className="h-10 w-full min-w-0 flex-1 rounded-md border border-(--text-dim)/50 bg-(--bg-base) px-3 text-sm font-mono text-(--text-primary) placeholder:text-(--text-muted) focus-visible:border-(--accent-btn) focus-visible:ring-0"
               value={description}
               onChange={(event) => setDescription(event.target.value)}
               disabled={loading}
@@ -116,7 +113,7 @@ export function CreateGroupDialog({
             >
               <SelectTrigger
                 id="group-currency"
-                className="h-10 w-full rounded-md border border-(--text-dim)/50 bg-(--bg-base) text-(--text-primary) focus-visible:border-(--accent-btn) focus-visible:ring-0"
+                className="h-10 w-full rounded-md border border-(--text-dim)/50 bg-(--bg-base) text-(--text-primary) focus-visible:border-(--accent-btn) focus-visible:ring-0 py-5"
               >
                 <SelectValue placeholder="Select currency" />
               </SelectTrigger>
@@ -134,14 +131,17 @@ export function CreateGroupDialog({
             </Select>
           </div>
           {error && (
-            <p role="alert" className={dialogErrorClass}>
+            <p
+              role="alert"
+              className="rounded-md border border-(--accent-red)/30 bg-(--accent-red)/10 p-3 text-sm text-(--accent-red-hover)"
+            >
               {error}
             </p>
           )}
           <Button
             type="submit"
             disabled={loading || !name || !currency}
-            className={dialogPrimaryButtonClass}
+            className="h-10 w-full rounded-lg bg-(--accent-btn) text-(--text-primary) hover:bg-(--accent-btn-hover)/80"
           >
             {loading ? "Creating..." : "Create group"}
           </Button>

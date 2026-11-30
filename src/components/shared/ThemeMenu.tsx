@@ -1,19 +1,14 @@
 "use client";
 
 import { useTheme } from "@wrksz/themes/client";
-import { ChevronDown, Monitor, Moon, Sun } from "lucide-react";
+import { ChevronDown, Monitor } from "lucide-react";
+import { themeOptions } from "@/constants/theme-options";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-
-const themeOptions = [
-  { value: "system" as const, label: "System", Icon: Monitor },
-  { value: "dark" as const, label: "Dark", Icon: Moon },
-  { value: "light" as const, label: "Light", Icon: Sun },
-];
 
 export function ThemeMenu() {
   const { theme: activeTheme, setTheme } = useTheme();

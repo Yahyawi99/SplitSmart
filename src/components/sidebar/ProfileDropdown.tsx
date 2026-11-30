@@ -3,7 +3,7 @@
 import { LogOut, MoreVertical, Settings, Sparkles } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useSidebar } from "@/components/ui/sidebar";
-import { signOut } from "@/lib/auth-client";
+import { signOutUser } from "@/services/auth/auth-service";
 import { useState } from "react";
 import { ConfirmDialog, SettingsDialog } from "@/components/dialogs";
 import {
@@ -43,7 +43,7 @@ export default function ProfileDropdown({
 
   const handleLogout = async () => {
     setLogoutLoading(true);
-    const { error } = await signOut();
+    const { error } = await signOutUser();
 
     if (error) {
       console.error("Failed to log out:", error);

@@ -1,6 +1,5 @@
 "use client"
 
-import { signIn } from "@/lib/auth-client";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ArrowRightLeft, Loader2 } from "lucide-react";
@@ -8,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useState } from "react";
 import { useAuth } from "@/context/AuthProvider";
+import { signInAnonymously } from "@/services/auth/auth-service";
 
 export function Hero() {
   const { session } = useAuth();
@@ -17,7 +17,7 @@ export function Hero() {
   const anonymousSignIn = async () => {
     setLoading(true);
     try {
-      await signIn.anonymous();
+      await signInAnonymously();
       redirect("/groups");
     } catch (error) {
       console.error("Anonymous sign-in failed:", error);

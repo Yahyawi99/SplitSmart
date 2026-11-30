@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import axios from "axios";
+import { useEffect, useState } from "react";
 import { Camera, Check, Plus, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,15 +14,22 @@ import {
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { formatCurrency } from "@/utils/currency";
-import { fetchGroups } from "@/services/groups/fetch-groups";
-import type { GroupListItem } from "@/types/group";
 import {
-  dialogContentClass,
-  dialogErrorClass,
-  dialogFieldClass,
-  fetchGroupMembers,
-  type GroupMemberOption,
-} from "./dialog-styles";
+  DEFAULT_EXPENSE_CATEGORIES,
+  EXPENSE_SPLIT_OPTIONS,
+  MEMBER_AVATAR_COLORS,
+} from "@/constants/expense";
+import { fetchGroups } from "@/services/groups/fetch-groups";
+import { fetchGroupMembers } from "@/services/groups/fetch-group-members";
+import { createExpenseRequest } from "@/services/expenses/create-expense";
+import {
+  calculateSplitPreviewCents,
+  validateSplitPreview,
+} from "@/features/expenses/split-preview";
+import { getApiErrorMessage } from "@/utils/api-error";
+import { getLocalDateInputValue } from "@/utils/date";
+import type { GroupMemberOption, GroupListItem } from "@/types/group";
+import type { ExpenseSplitMode } from "@/types/expense";
 
 interface AddExpenseDialogProps {
   open: boolean;
@@ -31,67 +37,17 @@ interface AddExpenseDialogProps {
   onSaved?: () => void;
 }
 
-type SplitMode = "EQUAL" | "EXACT" | "PERCENTAGE" | "SHARES";
-
-const SPLIT_TABS: { value: SplitMode; label: string }[] = [
-  { value: "EQUAL", label: "Equal" },
-  { value: "EXACT", label: "Exact" },
-  { value: "PERCENTAGE", label: "Percent" },
-  { value: "SHARES", label: "Shares" },
-];
-
-const DEFAULT_CATEGORIES = [
-  "Food & Drink",
-  "Transport",
-  "Housing",
-  "Entertainment",
-  "Utilities",
-  "Shopping",
-  "Travel",
-  "Other",
-];
-
-const AVATAR_COLORS = [
-  "#0f9d8a",
-  "#a855f7",
-  "#ef1c1c",
-  "#2f6df6",
-  "#c47f0a",
-  "#ec4899",
-];
-
 // Selected chips, rows and the primary button use the orange accent #fb923c.
 const idleChip =
   "border-(--text-dim)/50 bg-(--bg-base) text-(--text-secondary) hover:border-(--text-muted)";
 
-const today = () => {
-  const date = new Date();
-  date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
-  return date.toISOString().slice(0, 10);
-};
-
-/** Largest-remainder allocation. Display only: the server is authoritative. */
-function allocate(totalCents: number, weights: number[]): number[] {
-  const sum = weights.reduce((a, b) => a + b, 0);
-  if (sum <= 0 || totalCents <= 0) return weights.map(() => 0);
-  const raw = weights.map((weight) => (totalCents * weight) / sum);
-  const floors = raw.map(Math.floor);
-  let remainder = totalCents - floors.reduce((a, b) => a + b, 0);
-  const order = raw
-    .map((value, index) => ({ index, fraction: value - floors[index] }))
-    .sort((a, b) => b.fraction - a.fraction);
-  for (const { index } of order) {
-    if (remainder <= 0) break;
-    floors[index] += 1;
-    remainder -= 1;
-  }
-  return floors;
-}
-
 function MemberAvatar({ name, index }: { name: string; index: number }) {
   return (
     <span
-      style={{ backgroundColor: AVATAR_COLORS[index % AVATAR_COLORS.length] }}
+      style={{
+        backgroundColor:
+          MEMBER_AVATAR_COLORS[index % MEMBER_AVATAR_COLORS.length],
+      }}
       className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold text-white"
     >
       {name.charAt(0).toUpperCase()}
@@ -109,7 +65,7 @@ export function AddExpenseDialog({
   const [groupId, setGroupId] = useState("");
   const [payerId, setPayerId] = useState("");
   const [participantIds, setParticipantIds] = useState<string[]>([]);
-  const [splitMode, setSplitMode] = useState<SplitMode>("EQUAL");
+  const [splitMode, setSplitMode] = useState<ExpenseSplitMode>("EQUAL");
   const [splitValues, setSplitValues] = useState<Record<string, string>>({});
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("Other");
@@ -117,7 +73,7 @@ export function AddExpenseDialog({
   const [addingCategory, setAddingCategory] = useState(false);
   const [newCategory, setNewCategory] = useState("");
   const [amount, setAmount] = useState("");
-  const [date, setDate] = useState(today);
+  const [date, setDate] = useState(getLocalDateInputValue);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -175,7 +131,7 @@ export function AddExpenseDialog({
 
   const selectedGroup = groups.find(({ id }) => id === groupId);
   const currency = selectedGroup?.currency ?? "USD";
-  const categories = [...DEFAULT_CATEGORIES, ...customCategories];
+  const categories = [...DEFAULT_EXPENSE_CATEGORIES, ...customCategories];
 
   const totalCents = Math.round((Number(amount) || 0) * 100);
   const included = members.filter(({ id }) => participantIds.includes(id));
@@ -184,94 +140,22 @@ export function AddExpenseDialog({
     splitValues[id] ?? (splitMode === "SHARES" ? "1" : "");
 
   // Per-member amount shown on the right of each row.
-  const owedCents = useMemo(() => {
-    const result: Record<string, number> = {};
-    if (included.length === 0) return result;
-
-    let amounts: number[];
-    if (splitMode === "EQUAL") {
-      amounts = allocate(
-        totalCents,
-        included.map(() => 1),
-      );
-    } else if (splitMode === "EXACT") {
-      amounts = included.map(({ id }) =>
-        Math.round((Number(splitValues[id]) || 0) * 100),
-      );
-    } else if (splitMode === "PERCENTAGE") {
-      amounts = allocate(
-        totalCents,
-        included.map(({ id }) => Number(splitValues[id]) || 0),
-      );
-    } else {
-      amounts = allocate(
-        totalCents,
-        included.map(({ id }) => Number(splitValues[id] ?? "1") || 0),
-      );
-    }
-    included.forEach(({ id }, index) => {
-      result[id] = amounts[index];
-    });
-    return result;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    included.map(({ id }) => id).join(","),
+  const owedCents = calculateSplitPreviewCents(
+    totalCents,
+    included.map(({ id }) => id),
     splitMode,
     splitValues,
-    totalCents,
-  ]);
+  );
 
-  // Returns a hint to show under the list, and whether the split is valid.
-  const splitStatus = useMemo(() => {
-    if (included.length === 0) {
-      return { valid: false, hint: "Select at least one person." };
-    }
-    if (splitMode === "EXACT") {
-      const sum = included.reduce(
-        (total, { id }) =>
-          total + Math.round((Number(splitValues[id]) || 0) * 100),
-        0,
-      );
-      const diff = totalCents - sum;
-      return diff === 0 && totalCents > 0
-        ? { valid: true, hint: "" }
-        : {
-            valid: false,
-            hint:
-              diff > 0
-                ? `${formatCurrency(diff, currency)} left to assign`
-                : `${formatCurrency(diff, currency)} over the total`,
-          };
-    }
-    if (splitMode === "PERCENTAGE") {
-      const sum = included.reduce(
-        (total, { id }) => total + (Number(splitValues[id]) || 0),
-        0,
-      );
-      return Math.abs(sum - 100) < 0.0001
-        ? { valid: true, hint: "" }
-        : { valid: false, hint: `Percentages total ${sum}% of 100%` };
-    }
-    if (splitMode === "SHARES") {
-      const ok = included.every(({ id }) => {
-        const shares = Number(splitValues[id] ?? "1");
-        return Number.isInteger(shares) && shares >= 1;
-      });
-      return ok
-        ? { valid: true, hint: "" }
-        : { valid: false, hint: "Shares must be whole numbers of 1 or more." };
-    }
-    return { valid: true, hint: "" };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    included.map(({ id }) => id).join(","),
+  const splitStatus = validateSplitPreview(
+    totalCents,
+    included.map(({ id }) => id),
     splitMode,
     splitValues,
-    totalCents,
     currency,
-  ]);
+  );
 
-  function changeSplitMode(mode: SplitMode) {
+  function changeSplitMode(mode: ExpenseSplitMode) {
     setSplitMode(mode);
     setSplitValues({});
   }
@@ -305,7 +189,7 @@ export function AddExpenseDialog({
     setDescription("");
     setCategory("Other");
     setAmount("");
-    setDate(today());
+    setDate(getLocalDateInputValue());
     setSplitMode("EQUAL");
     setSplitValues({});
     setParticipantIds(members.map(({ id }) => id));
@@ -343,13 +227,13 @@ export function AddExpenseDialog({
         }
       });
 
-      await axios.post("/api/expenses", {
+      await createExpenseRequest({
         groupId,
         payerId,
         description: description.trim(),
         category,
         amount: Number(amount),
-        currency: selectedGroup?.currency,
+        currency,
         date: new Date(`${date}T12:00:00`).toISOString(),
         splitType: splitMode,
         participants,
@@ -358,11 +242,7 @@ export function AddExpenseDialog({
       onSaved?.();
       resetForm();
     } catch (submitError: unknown) {
-      setError(
-        axios.isAxiosError(submitError)
-          ? (submitError.response?.data?.error ?? "Could not save expense")
-          : "Could not save expense",
-      );
+      setError(getApiErrorMessage(submitError, "Could not save expense"));
     } finally {
       setLoading(false);
     }
@@ -373,7 +253,7 @@ export function AddExpenseDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={cn(dialogContentClass, "sm:max-w-2xl")}>
+      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-xl border border-(--text-dim)/50 bg-(--bg-sidebar) p-6 text-(--text-primary) ring-0 sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>Add expense</DialogTitle>
           <DialogDescription>
@@ -391,7 +271,7 @@ export function AddExpenseDialog({
               </Label>
               <select
                 id="expense-group"
-                className={dialogFieldClass}
+                className="h-10 w-full rounded-md border border-(--text-dim)/50 bg-(--bg-base) px-3 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus-visible:border-(--accent-btn) focus-visible:ring-0"
                 value={groupId}
                 onChange={(event) => setGroupId(event.target.value)}
                 required
@@ -428,7 +308,7 @@ export function AddExpenseDialog({
             <div className="flex gap-2">
               <Input
                 id="expense-amount"
-                className={cn(dialogFieldClass, "flex-1 font-mono")}
+                className="h-10 w-full min-w-0 flex-1 rounded-md border border-(--text-dim)/50 bg-(--bg-base) px-3 text-sm font-mono text-(--text-primary) placeholder:text-(--text-muted) focus-visible:border-(--accent-btn) focus-visible:ring-0"
                 type="number"
                 inputMode="decimal"
                 min="0.01"
@@ -441,7 +321,7 @@ export function AddExpenseDialog({
               <select
                 aria-label="Currency"
                 title="Expenses use the group's currency"
-                className={cn(dialogFieldClass, "w-28 shrink-0")}
+                className="h-10 w-28 shrink-0 rounded-md border border-(--text-dim)/50 bg-(--bg-base) px-3 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus-visible:border-(--accent-btn) focus-visible:ring-0"
                 value={currency}
                 disabled
               >
@@ -457,7 +337,7 @@ export function AddExpenseDialog({
             </Label>
             <Input
               id="expense-description"
-              className={dialogFieldClass}
+              className="h-10 w-full rounded-md border border-(--text-dim)/50 bg-(--bg-base) px-3 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus-visible:border-(--accent-btn) focus-visible:ring-0"
               placeholder="Dinner at..."
               value={description}
               onChange={(event) => setDescription(event.target.value)}
@@ -474,7 +354,7 @@ export function AddExpenseDialog({
               </Label>
               <Input
                 id="expense-date"
-                className={dialogFieldClass}
+                className="h-10 w-full rounded-md border border-(--text-dim)/50 bg-(--bg-base) px-3 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus-visible:border-(--accent-btn) focus-visible:ring-0"
                 type="date"
                 value={date}
                 onChange={(event) => setDate(event.target.value)}
@@ -490,7 +370,7 @@ export function AddExpenseDialog({
                   <Input
                     id="expense-category"
                     autoFocus
-                    className={dialogFieldClass}
+                    className="h-10 w-full rounded-md border border-(--text-dim)/50 bg-(--bg-base) px-3 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus-visible:border-(--accent-btn) focus-visible:ring-0"
                     placeholder="New category"
                     value={newCategory}
                     maxLength={40}
@@ -510,7 +390,7 @@ export function AddExpenseDialog({
                 ) : (
                   <select
                     id="expense-category"
-                    className={dialogFieldClass}
+                    className="h-10 w-full rounded-md border border-(--text-dim)/50 bg-(--bg-base) px-3 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus-visible:border-(--accent-btn) focus-visible:ring-0"
                     value={category}
                     onChange={(event) => setCategory(event.target.value)}
                   >
@@ -577,7 +457,7 @@ export function AddExpenseDialog({
               role="tablist"
               className="grid grid-cols-4 rounded-lg bg-(--bg-base) p-1"
             >
-              {SPLIT_TABS.map((tab) => {
+              {EXPENSE_SPLIT_OPTIONS.map((tab) => {
                 const on = tab.value === splitMode;
                 return (
                   <button
@@ -715,7 +595,7 @@ export function AddExpenseDialog({
           </fieldset>
 
           {error && (
-            <p role="alert" className={dialogErrorClass}>
+            <p role="alert" className="rounded-md border border-(--accent-red)/30 bg-(--accent-red)/10 p-3 text-sm text-(--accent-red-hover)">
               {error}
             </p>
           )}

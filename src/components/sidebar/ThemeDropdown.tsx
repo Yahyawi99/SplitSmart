@@ -1,7 +1,7 @@
 "use client";
 
 import { useTheme } from "@wrksz/themes/client";
-import { themeOptions } from "@/constants/ThemeOptions";
+import { themeOptions } from "@/constants/theme-options";
 import { useSidebar } from "@/components/ui/sidebar";
 import { ThemeMenu } from "../shared";
 

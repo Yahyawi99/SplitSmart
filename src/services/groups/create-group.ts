@@ -1,7 +1,7 @@
 import axios from "axios";
-import type { CreateGroupInput } from "@/types/group";
+import type { CreateGroupRequest } from "@/types/group";
 
-export async function createGroup(input: CreateGroupInput) {
+export async function createGroup(input: CreateGroupRequest) {
   const response = await axios.post("/api/groups", {
     name: input.name,
     description: input.description,
