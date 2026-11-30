@@ -102,6 +102,7 @@ export default async function GroupPage({
   return (
     <div className="w-full relative">
       <Header groupId={groupId} />
+      
       {!group || !membership?.active ? (
         <div className="p-8 text-center">
           <p className="text-(--text-secondary)">
@@ -112,6 +113,7 @@ export default async function GroupPage({
         <>
           <GeneralInfo
             title={group.name}
+            groupId={group.id}
             description={group.description}
             totalSpentCents={totalSpentCents}
             expenseCount={expenseCount}

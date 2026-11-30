@@ -5,470 +5,1907 @@
       "name": "Yassin Yahyawi",
       "email": "deidarayassin45@gmail.com",
       "emailVerified": true,
-      "image": "https://lh3.googleusercontent.com/a/ACg8ocLGOa1LuZzvPO2SVzJHpIgXEUuLToFfLmne2DZkbpFJMSl3vHJW=s96-c"
+      "image": "https://lh3.googleusercontent.com/a/ACg8ocLGOa1LuZzvPO2SVzJHpIgXEUuLToFfLmne2DZkbpFJMSl3vHJW=s96-c",
+      "isAnonymous": false
     },
     {
       "id": "u_bob",
       "name": "Bob Karim",
       "email": "bob@test.dev",
       "emailVerified": true,
-      "image": null
+      "image": null,
+      "isAnonymous": false
     },
     {
       "id": "u_carol",
       "name": "Carol Smith",
       "email": "carol@test.dev",
       "emailVerified": true,
-      "image": null
+      "image": null,
+      "isAnonymous": false
     },
     {
       "id": "u_dave",
       "name": "Dave Jones",
       "email": "dave@test.dev",
       "emailVerified": false,
-      "image": null
+      "image": null,
+      "isAnonymous": false
+    },
+    {
+      "id": "u_eve",
+      "name": "Eve Chen",
+      "email": "eve@example.test",
+      "emailVerified": true,
+      "image": null,
+      "isAnonymous": false
+    },
+    {
+      "id": "u_guest",
+      "name": "Guest Explorer",
+      "email": "guest@example.test",
+      "emailVerified": false,
+      "image": null,
+      "isAnonymous": true
+    },
+    {
+      "id": "u_former",
+      "name": "Former Member",
+      "email": "former@example.test",
+      "emailVerified": true,
+      "image": null,
+      "isAnonymous": false
     }
   ],
-
   "group": [
     {
-      "id": "g_trip",
-      "name": "Morocco Trip",
-      "description": "Spring road trip",
-      "currency": "MAD",
+      "id": "g_receipt_lab",
+      "name": "Malaysia Receipt Lab",
+      "description": "Shared trip expenses with 15 scanned receipt fixtures.",
+      "currency": "MYR",
       "createdById": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6"
     },
     {
       "id": "g_home",
-      "name": "Apartment",
-      "description": "Shared flat bills",
+      "name": "Maple Street Flat",
+      "description": "Rent, utilities, groceries, and shared household purchases.",
       "currency": "USD",
       "createdById": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6"
     },
     {
-      "id": "g_yassin_trip",
-      "name": "Yassin's Morocco Trip",
-      "description": "Shared trip expenses",
-      "currency": "MAD",
+      "id": "g_euro_trip",
+      "name": "Berlin Weekend",
+      "description": "A small EUR trip with mixed payments and a one-cent edge case.",
+      "currency": "EUR",
       "createdById": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6"
+    },
+    {
+      "id": "g_solo",
+      "name": "Solo Budget",
+      "description": null,
+      "currency": "USD",
+      "createdById": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6"
+    },
+    {
+      "id": "g_empty",
+      "name": "New Group (empty)",
+      "description": "A group with members but no activity yet.",
+      "currency": "CAD",
+      "createdById": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6"
+    },
+    {
+      "id": "g_guest",
+      "name": "Guest Demo Group",
+      "description": "Created by an anonymous demo user.",
+      "currency": "GBP",
+      "createdById": "u_guest"
     }
   ],
-
   "group_member": [
     {
-      "id": "gm_1",
-      "groupId": "g_trip",
+      "id": "gm_receipt_owner",
+      "groupId": "g_receipt_lab",
       "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
       "role": "OWNER",
       "active": true
     },
     {
-      "id": "gm_2",
-      "groupId": "g_trip",
+      "id": "gm_receipt_bob",
+      "groupId": "g_receipt_lab",
       "userId": "u_bob",
       "role": "MEMBER",
       "active": true
     },
     {
-      "id": "gm_3",
-      "groupId": "g_trip",
+      "id": "gm_receipt_carol",
+      "groupId": "g_receipt_lab",
       "userId": "u_carol",
       "role": "MEMBER",
       "active": true
     },
     {
-      "id": "gm_4",
-      "groupId": "g_trip",
-      "userId": "u_dave",
+      "id": "gm_receipt_former",
+      "groupId": "g_receipt_lab",
+      "userId": "u_former",
       "role": "MEMBER",
       "active": false
     },
     {
-      "id": "gm_5",
+      "id": "gm_home_owner",
       "groupId": "g_home",
       "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
       "role": "OWNER",
       "active": true
     },
     {
-      "id": "gm_6",
+      "id": "gm_home_carol",
       "groupId": "g_home",
       "userId": "u_carol",
       "role": "MEMBER",
       "active": true
     },
     {
-      "id": "gm_7",
+      "id": "gm_home_dave",
       "groupId": "g_home",
       "userId": "u_dave",
       "role": "MEMBER",
       "active": true
     },
     {
-      "id": "gm_yassin_owner",
-      "groupId": "g_yassin_trip",
+      "id": "gm_home_eve",
+      "groupId": "g_home",
+      "userId": "u_eve",
+      "role": "MEMBER",
+      "active": true
+    },
+    {
+      "id": "gm_euro_owner",
+      "groupId": "g_euro_trip",
       "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
       "role": "OWNER",
       "active": true
     },
     {
-      "id": "gm_yassin_bob",
-      "groupId": "g_yassin_trip",
-      "userId": "u_bob",
+      "id": "gm_euro_eve",
+      "groupId": "g_euro_trip",
+      "userId": "u_eve",
       "role": "MEMBER",
       "active": true
     },
     {
-      "id": "gm_yassin_carol",
-      "groupId": "g_yassin_trip",
-      "userId": "u_carol",
+      "id": "gm_solo_owner",
+      "groupId": "g_solo",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "role": "OWNER",
+      "active": true
+    },
+    {
+      "id": "gm_empty_owner",
+      "groupId": "g_empty",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "role": "OWNER",
+      "active": true
+    },
+    {
+      "id": "gm_empty_eve",
+      "groupId": "g_empty",
+      "userId": "u_eve",
+      "role": "MEMBER",
+      "active": true
+    },
+    {
+      "id": "gm_guest_guest",
+      "groupId": "g_guest",
+      "userId": "u_guest",
+      "role": "OWNER",
+      "active": true
+    },
+    {
+      "id": "gm_guest_owner",
+      "groupId": "g_guest",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
       "role": "MEMBER",
       "active": true
     }
   ],
-
   "expense": [
     {
-      "id": "e_riad",
-      "groupId": "g_trip",
+      "id": "e_receipt_01",
+      "groupId": "g_receipt_lab",
       "payerId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
-      "description": "Riad booking",
-      "amountCents": 90000,
-      "currency": "MAD",
-      "exchangeRate": 1,
-      "category": "Accommodation",
+      "description": "OJC MARKETING SDN BHD — receipt 01",
+      "amountCents": 19300,
+      "currency": "MYR",
+      "exchangeRate": "1",
+      "category": "Shopping",
       "splitType": "EQUAL",
-      "date": "2026-11-02T10:00:00Z"
+      "date": "2019-01-15T03:05:16Z"
     },
     {
-      "id": "e_dinner",
-      "groupId": "g_trip",
+      "id": "e_receipt_02",
+      "groupId": "g_receipt_lab",
       "payerId": "u_bob",
-      "description": "Dinner in Marrakech",
-      "amountCents": 45000,
-      "currency": "MAD",
-      "exchangeRate": 1,
-      "category": "Food",
-      "splitType": "EQUAL",
-      "date": "2026-11-03T20:30:00Z"
-    },
-    {
-      "id": "e_taxi",
-      "groupId": "g_trip",
-      "payerId": "u_carol",
-      "description": "Airport taxi",
-      "amountCents": 12000,
-      "currency": "MAD",
-      "exchangeRate": 1,
-      "category": "Transport",
+      "description": "OJC MARKETING SDN BHD — receipt 02",
+      "amountCents": 17000,
+      "currency": "MYR",
+      "exchangeRate": "1",
+      "category": "Shopping",
       "splitType": "EXACT",
-      "date": "2026-11-04T08:15:00Z"
+      "date": "2019-01-02T06:47:14Z"
     },
     {
-      "id": "e_rent",
+      "id": "e_receipt_03",
+      "groupId": "g_receipt_lab",
+      "payerId": "u_carol",
+      "description": "GOGIANT ENGINEERING (M) SDN BHD — receipt 03",
+      "amountCents": 43620,
+      "currency": "MYR",
+      "exchangeRate": "1",
+      "category": "Home improvement",
+      "splitType": "PERCENTAGE",
+      "date": "2018-02-09T00:32:00Z"
+    },
+    {
+      "id": "e_receipt_04",
+      "groupId": "g_receipt_lab",
+      "payerId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "description": "PETRON BKT LANJAN SB / ALSERAH ENTERPRISE — receipt 04",
+      "amountCents": 490,
+      "currency": "MYR",
+      "exchangeRate": "1",
+      "category": "Food & Drink",
+      "splitType": "SHARES",
+      "date": "2018-02-01T08:43:17Z"
+    },
+    {
+      "id": "e_receipt_05",
+      "groupId": "g_receipt_lab",
+      "payerId": "u_bob",
+      "description": "SIN LIANHAP SDN BHD — receipt 05",
+      "amountCents": 730,
+      "currency": "MYR",
+      "exchangeRate": "1",
+      "category": "Shopping",
+      "splitType": "EQUAL",
+      "date": "2018-02-04T16:00:00Z"
+    },
+    {
+      "id": "e_receipt_06",
+      "groupId": "g_receipt_lab",
+      "payerId": "u_carol",
+      "description": "CROSS CHANNEL NETWORK SDN BHD — receipt 06",
+      "amountCents": 635,
+      "currency": "MYR",
+      "exchangeRate": "1",
+      "category": "Home improvement",
+      "splitType": "EXACT",
+      "date": "2018-01-29T08:40:00Z"
+    },
+    {
+      "id": "e_receipt_07",
+      "groupId": "g_receipt_lab",
+      "payerId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "description": "FUYI MINI MARKET — receipt 07",
+      "amountCents": 900,
+      "currency": "MYR",
+      "exchangeRate": "1",
+      "category": "Groceries",
+      "splitType": "PERCENTAGE",
+      "date": "2018-01-25T05:22:56Z"
+    },
+    {
+      "id": "e_receipt_08",
+      "groupId": "g_receipt_lab",
+      "payerId": "u_bob",
+      "description": "PERNIAGAAN ZHENG HUI — receipt 08",
+      "amountCents": 800,
+      "currency": "MYR",
+      "exchangeRate": "1",
+      "category": "Transport",
+      "splitType": "SHARES",
+      "date": "2018-03-16T09:34:00Z"
+    },
+    {
+      "id": "e_receipt_09",
+      "groupId": "g_receipt_lab",
+      "payerId": "u_carol",
+      "description": "UN IHAKKA INTERNATIONAL SDN BHD / BAR WANG RICE — receipt 09",
+      "amountCents": 870,
+      "currency": "MYR",
+      "exchangeRate": "1",
+      "category": "Food & Drink",
+      "splitType": "EQUAL",
+      "date": "2018-03-21T09:59:00Z"
+    },
+    {
+      "id": "e_receipt_10",
+      "groupId": "g_receipt_lab",
+      "payerId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "description": "UN IHAKKA INTERNATIONAL SDN BHD / BAR WANG RICE — receipt 10",
+      "amountCents": 820,
+      "currency": "MYR",
+      "exchangeRate": "1",
+      "category": "Food & Drink",
+      "splitType": "EXACT",
+      "date": "2018-03-30T10:17:00Z"
+    },
+    {
+      "id": "e_receipt_11",
+      "groupId": "g_receipt_lab",
+      "payerId": "u_bob",
+      "description": "SOON HUAT MACHINERY ENTERPRISE — receipt 11",
+      "amountCents": 32700,
+      "currency": "MYR",
+      "exchangeRate": "1",
+      "category": "Maintenance",
+      "splitType": "PERCENTAGE",
+      "date": "2019-01-11T01:44:00Z"
+    },
+    {
+      "id": "e_receipt_12",
+      "groupId": "g_receipt_lab",
+      "payerId": "u_carol",
+      "description": "IKANO HANDEL SDN BHD / IKEA CHERAS — receipt 12",
+      "amountCents": 9980,
+      "currency": "MYR",
+      "exchangeRate": "1",
+      "category": "Home improvement",
+      "splitType": "SHARES",
+      "date": "2017-08-09T05:06:00Z"
+    },
+    {
+      "id": "e_receipt_13",
+      "groupId": "g_receipt_lab",
+      "payerId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "description": "CHILI'S GRILL & BAR KLCC — receipt 13",
+      "amountCents": 10240,
+      "currency": "MYR",
+      "exchangeRate": "1",
+      "category": "Food & Drink",
+      "splitType": "EQUAL",
+      "date": "2017-12-30T10:40:57Z"
+    },
+    {
+      "id": "e_receipt_14",
+      "groupId": "g_receipt_lab",
+      "payerId": "u_bob",
+      "description": "SWEET FOREST CAFE — receipt 14",
+      "amountCents": 3030,
+      "currency": "MYR",
+      "exchangeRate": "1",
+      "category": "Food & Drink",
+      "splitType": "EXACT",
+      "date": "2018-02-14T05:02:42Z"
+    },
+    {
+      "id": "e_receipt_15",
+      "groupId": "g_receipt_lab",
+      "payerId": "u_carol",
+      "description": "AL MENDIS - THE MINES — receipt 15",
+      "amountCents": 4815,
+      "currency": "MYR",
+      "exchangeRate": "1",
+      "category": "Food & Drink",
+      "splitType": "PERCENTAGE",
+      "date": "2018-03-21T05:29:51Z"
+    },
+    {
+      "id": "e_home_rent",
       "groupId": "g_home",
       "payerId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
-      "description": "November rent",
-      "amountCents": 150000,
+      "description": "Monthly rent",
+      "amountCents": 120000,
       "currency": "USD",
-      "exchangeRate": 1,
-      "category": "Rent",
+      "exchangeRate": "1",
+      "category": "Housing",
       "splitType": "EQUAL",
       "date": "2026-11-01T09:00:00Z"
     },
     {
-      "id": "e_groc",
+      "id": "e_home_utilities",
+      "groupId": "g_home",
+      "payerId": "u_carol",
+      "description": "Electricity and water",
+      "amountCents": 12403,
+      "currency": "USD",
+      "exchangeRate": "1",
+      "category": "Utilities",
+      "splitType": "EXACT",
+      "date": "2026-11-06T10:30:00Z"
+    },
+    {
+      "id": "e_home_groceries",
       "groupId": "g_home",
       "payerId": "u_dave",
-      "description": "Groceries",
-      "amountCents": 8400,
+      "description": "Weekly groceries",
+      "amountCents": 10101,
       "currency": "USD",
-      "exchangeRate": 1,
-      "category": "Food",
-      "splitType": "EQUAL",
-      "date": "2026-11-10T18:00:00Z"
+      "exchangeRate": "1",
+      "category": "Groceries",
+      "splitType": "PERCENTAGE",
+      "date": "2026-11-12T18:00:00Z"
     },
     {
-      "id": "e_wifi",
+      "id": "e_home_furniture",
+      "groupId": "g_home",
+      "payerId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "description": "Living room furniture",
+      "amountCents": 13500,
+      "currency": "USD",
+      "exchangeRate": "1",
+      "category": "Household",
+      "splitType": "SHARES",
+      "date": "2026-11-18T15:00:00Z"
+    },
+    {
+      "id": "e_home_coffee",
       "groupId": "g_home",
       "payerId": "u_carol",
-      "description": "Internet (paid in EUR)",
-      "amountCents": 6000,
+      "description": "Coffee run (no receipt)",
+      "amountCents": 125,
+      "currency": "USD",
+      "exchangeRate": "1",
+      "category": "Food & Drink",
+      "splitType": "EQUAL",
+      "date": "2026-11-21T08:15:00Z"
+    },
+    {
+      "id": "e_euro_train",
+      "groupId": "g_euro_trip",
+      "payerId": "u_eve",
+      "description": "Regional train tickets",
+      "amountCents": 3290,
       "currency": "EUR",
-      "exchangeRate": 1.08,
-      "category": "Utilities",
-      "splitType": "EQUAL",
-      "date": "2026-11-12T12:00:00Z"
-    },
-    {
-      "id": "e_yassin_hotel",
-      "groupId": "g_yassin_trip",
-      "payerId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
-      "description": "Hotel booking",
-      "amountCents": 120000,
-      "currency": "MAD",
-      "exchangeRate": 1,
-      "category": "Accommodation",
-      "splitType": "EQUAL",
-      "date": "2026-11-15T10:00:00Z"
-    },
-    {
-      "id": "e_yassin_dinner",
-      "groupId": "g_yassin_trip",
-      "payerId": "u_bob",
-      "description": "Dinner in Rabat",
-      "amountCents": 36000,
-      "currency": "MAD",
-      "exchangeRate": 1,
-      "category": "Food",
+      "exchangeRate": "1",
+      "category": "Transport",
       "splitType": "EXACT",
-      "date": "2026-11-16T19:30:00Z"
+      "date": "2026-10-04T08:00:00Z"
     },
     {
-      "id": "e_yassin_taxi",
-      "groupId": "g_yassin_trip",
-      "payerId": "u_carol",
-      "description": "Airport taxi",
-      "amountCents": 18000,
-      "currency": "MAD",
-      "exchangeRate": 1,
+      "id": "e_euro_rounding",
+      "groupId": "g_euro_trip",
+      "payerId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "description": "One-cent station locker fee",
+      "amountCents": 1,
+      "currency": "EUR",
+      "exchangeRate": "1",
       "category": "Transport",
       "splitType": "EQUAL",
-      "date": "2026-11-17T08:15:00Z"
+      "date": "2026-10-04T09:15:00Z"
+    },
+    {
+      "id": "e_solo_cent",
+      "groupId": "g_solo",
+      "payerId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "description": "Smallest positive expense",
+      "amountCents": 1,
+      "currency": "USD",
+      "exchangeRate": "1",
+      "category": "Other",
+      "splitType": "EQUAL",
+      "date": "2026-11-28T11:00:00Z"
+    },
+    {
+      "id": "e_solo_max",
+      "groupId": "g_solo",
+      "payerId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "description": "Maximum supported expense amount",
+      "amountCents": 2147483647,
+      "currency": "USD",
+      "exchangeRate": "1",
+      "category": "Other",
+      "splitType": "EXACT",
+      "date": "2026-11-28T12:00:00Z"
+    },
+    {
+      "id": "e_guest_shared",
+      "groupId": "g_guest",
+      "payerId": "u_guest",
+      "description": "Guest demo snacks",
+      "amountCents": 999,
+      "currency": "GBP",
+      "exchangeRate": "1",
+      "category": "Food & Drink",
+      "splitType": "EQUAL",
+      "date": "2026-11-25T16:00:00Z"
     }
   ],
-
   "expense_split": [
     {
-      "id": "es_1",
-      "expenseId": "e_riad",
+      "id": "es_001",
+      "expenseId": "e_receipt_01",
       "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
-      "owedCents": 30000
+      "owedCents": 6434
     },
     {
-      "id": "es_2",
-      "expenseId": "e_riad",
+      "id": "es_002",
+      "expenseId": "e_receipt_01",
       "userId": "u_bob",
-      "owedCents": 30000
+      "owedCents": 6433
     },
     {
-      "id": "es_3",
-      "expenseId": "e_riad",
+      "id": "es_003",
+      "expenseId": "e_receipt_01",
       "userId": "u_carol",
-      "owedCents": 30000
+      "owedCents": 6433
     },
-
     {
-      "id": "es_4",
-      "expenseId": "e_dinner",
+      "id": "es_004",
+      "expenseId": "e_receipt_02",
       "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
-      "owedCents": 15000
+      "owedCents": 8500
     },
     {
-      "id": "es_5",
-      "expenseId": "e_dinner",
+      "id": "es_005",
+      "expenseId": "e_receipt_02",
       "userId": "u_bob",
-      "owedCents": 15000
+      "owedCents": 5100
     },
     {
-      "id": "es_6",
-      "expenseId": "e_dinner",
+      "id": "es_006",
+      "expenseId": "e_receipt_02",
       "userId": "u_carol",
-      "owedCents": 15000
+      "owedCents": 3400
     },
-
     {
-      "id": "es_7",
-      "expenseId": "e_taxi",
+      "id": "es_007",
+      "expenseId": "e_receipt_03",
       "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
-      "owedCents": 6000
+      "owedCents": 21810
     },
     {
-      "id": "es_8",
-      "expenseId": "e_taxi",
+      "id": "es_008",
+      "expenseId": "e_receipt_03",
       "userId": "u_bob",
-      "owedCents": 3000
+      "owedCents": 13086
     },
     {
-      "id": "es_9",
-      "expenseId": "e_taxi",
+      "id": "es_009",
+      "expenseId": "e_receipt_03",
       "userId": "u_carol",
-      "owedCents": 3000
+      "owedCents": 8724
     },
-
     {
-      "id": "es_10",
-      "expenseId": "e_rent",
+      "id": "es_010",
+      "expenseId": "e_receipt_04",
       "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
-      "owedCents": 50000
+      "owedCents": 82
     },
     {
-      "id": "es_11",
-      "expenseId": "e_rent",
+      "id": "es_011",
+      "expenseId": "e_receipt_04",
+      "userId": "u_bob",
+      "owedCents": 163
+    },
+    {
+      "id": "es_012",
+      "expenseId": "e_receipt_04",
       "userId": "u_carol",
-      "owedCents": 50000
+      "owedCents": 245
     },
     {
-      "id": "es_12",
-      "expenseId": "e_rent",
-      "userId": "u_dave",
-      "owedCents": 50000
-    },
-
-    {
-      "id": "es_13",
-      "expenseId": "e_groc",
+      "id": "es_013",
+      "expenseId": "e_receipt_05",
       "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
-      "owedCents": 2800
+      "owedCents": 244
     },
     {
-      "id": "es_14",
-      "expenseId": "e_groc",
+      "id": "es_014",
+      "expenseId": "e_receipt_05",
+      "userId": "u_bob",
+      "owedCents": 243
+    },
+    {
+      "id": "es_015",
+      "expenseId": "e_receipt_05",
       "userId": "u_carol",
-      "owedCents": 2800
+      "owedCents": 243
     },
     {
-      "id": "es_15",
-      "expenseId": "e_groc",
-      "userId": "u_dave",
-      "owedCents": 2800
-    },
-
-    {
-      "id": "es_16",
-      "expenseId": "e_wifi",
+      "id": "es_016",
+      "expenseId": "e_receipt_06",
       "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
-      "owedCents": 2000
+      "owedCents": 317
     },
     {
-      "id": "es_17",
-      "expenseId": "e_wifi",
+      "id": "es_017",
+      "expenseId": "e_receipt_06",
+      "userId": "u_bob",
+      "owedCents": 190
+    },
+    {
+      "id": "es_018",
+      "expenseId": "e_receipt_06",
       "userId": "u_carol",
-      "owedCents": 2000
+      "owedCents": 128
     },
     {
-      "id": "es_18",
-      "expenseId": "e_wifi",
-      "userId": "u_dave",
-      "owedCents": 2000
+      "id": "es_019",
+      "expenseId": "e_receipt_07",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "owedCents": 450
     },
     {
-      "id": "es_yassin_hotel_owner",
-      "expenseId": "e_yassin_hotel",
+      "id": "es_020",
+      "expenseId": "e_receipt_07",
+      "userId": "u_bob",
+      "owedCents": 270
+    },
+    {
+      "id": "es_021",
+      "expenseId": "e_receipt_07",
+      "userId": "u_carol",
+      "owedCents": 180
+    },
+    {
+      "id": "es_022",
+      "expenseId": "e_receipt_08",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "owedCents": 133
+    },
+    {
+      "id": "es_023",
+      "expenseId": "e_receipt_08",
+      "userId": "u_bob",
+      "owedCents": 267
+    },
+    {
+      "id": "es_024",
+      "expenseId": "e_receipt_08",
+      "userId": "u_carol",
+      "owedCents": 400
+    },
+    {
+      "id": "es_025",
+      "expenseId": "e_receipt_09",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "owedCents": 290
+    },
+    {
+      "id": "es_026",
+      "expenseId": "e_receipt_09",
+      "userId": "u_bob",
+      "owedCents": 290
+    },
+    {
+      "id": "es_027",
+      "expenseId": "e_receipt_09",
+      "userId": "u_carol",
+      "owedCents": 290
+    },
+    {
+      "id": "es_028",
+      "expenseId": "e_receipt_10",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "owedCents": 410
+    },
+    {
+      "id": "es_029",
+      "expenseId": "e_receipt_10",
+      "userId": "u_bob",
+      "owedCents": 246
+    },
+    {
+      "id": "es_030",
+      "expenseId": "e_receipt_10",
+      "userId": "u_carol",
+      "owedCents": 164
+    },
+    {
+      "id": "es_031",
+      "expenseId": "e_receipt_11",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "owedCents": 16350
+    },
+    {
+      "id": "es_032",
+      "expenseId": "e_receipt_11",
+      "userId": "u_bob",
+      "owedCents": 9810
+    },
+    {
+      "id": "es_033",
+      "expenseId": "e_receipt_11",
+      "userId": "u_carol",
+      "owedCents": 6540
+    },
+    {
+      "id": "es_034",
+      "expenseId": "e_receipt_12",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "owedCents": 1663
+    },
+    {
+      "id": "es_035",
+      "expenseId": "e_receipt_12",
+      "userId": "u_bob",
+      "owedCents": 3327
+    },
+    {
+      "id": "es_036",
+      "expenseId": "e_receipt_12",
+      "userId": "u_carol",
+      "owedCents": 4990
+    },
+    {
+      "id": "es_037",
+      "expenseId": "e_receipt_13",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "owedCents": 3414
+    },
+    {
+      "id": "es_038",
+      "expenseId": "e_receipt_13",
+      "userId": "u_bob",
+      "owedCents": 3413
+    },
+    {
+      "id": "es_039",
+      "expenseId": "e_receipt_13",
+      "userId": "u_carol",
+      "owedCents": 3413
+    },
+    {
+      "id": "es_040",
+      "expenseId": "e_receipt_14",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "owedCents": 1515
+    },
+    {
+      "id": "es_041",
+      "expenseId": "e_receipt_14",
+      "userId": "u_bob",
+      "owedCents": 909
+    },
+    {
+      "id": "es_042",
+      "expenseId": "e_receipt_14",
+      "userId": "u_carol",
+      "owedCents": 606
+    },
+    {
+      "id": "es_043",
+      "expenseId": "e_receipt_15",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "owedCents": 2408
+    },
+    {
+      "id": "es_044",
+      "expenseId": "e_receipt_15",
+      "userId": "u_bob",
+      "owedCents": 1444
+    },
+    {
+      "id": "es_045",
+      "expenseId": "e_receipt_15",
+      "userId": "u_carol",
+      "owedCents": 963
+    },
+    {
+      "id": "es_046",
+      "expenseId": "e_home_rent",
       "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
       "owedCents": 40000
     },
     {
-      "id": "es_yassin_hotel_bob",
-      "expenseId": "e_yassin_hotel",
-      "userId": "u_bob",
-      "owedCents": 40000
-    },
-    {
-      "id": "es_yassin_hotel_carol",
-      "expenseId": "e_yassin_hotel",
+      "id": "es_047",
+      "expenseId": "e_home_rent",
       "userId": "u_carol",
       "owedCents": 40000
     },
     {
-      "id": "es_yassin_dinner_owner",
-      "expenseId": "e_yassin_dinner",
+      "id": "es_048",
+      "expenseId": "e_home_rent",
+      "userId": "u_dave",
+      "owedCents": 40000
+    },
+    {
+      "id": "es_049",
+      "expenseId": "e_home_utilities",
       "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
-      "owedCents": 12000
+      "owedCents": 3003
     },
     {
-      "id": "es_yassin_dinner_bob",
-      "expenseId": "e_yassin_dinner",
-      "userId": "u_bob",
-      "owedCents": 12000
-    },
-    {
-      "id": "es_yassin_dinner_carol",
-      "expenseId": "e_yassin_dinner",
+      "id": "es_050",
+      "expenseId": "e_home_utilities",
       "userId": "u_carol",
-      "owedCents": 12000
+      "owedCents": 5000
     },
     {
-      "id": "es_yassin_taxi_owner",
-      "expenseId": "e_yassin_taxi",
+      "id": "es_051",
+      "expenseId": "e_home_utilities",
+      "userId": "u_dave",
+      "owedCents": 4400
+    },
+    {
+      "id": "es_052",
+      "expenseId": "e_home_groceries",
       "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
-      "owedCents": 6000
+      "owedCents": 5051
     },
     {
-      "id": "es_yassin_taxi_bob",
-      "expenseId": "e_yassin_taxi",
-      "userId": "u_bob",
-      "owedCents": 6000
-    },
-    {
-      "id": "es_yassin_taxi_carol",
-      "expenseId": "e_yassin_taxi",
+      "id": "es_053",
+      "expenseId": "e_home_groceries",
       "userId": "u_carol",
-      "owedCents": 6000
+      "owedCents": 3030
+    },
+    {
+      "id": "es_054",
+      "expenseId": "e_home_groceries",
+      "userId": "u_dave",
+      "owedCents": 2020
+    },
+    {
+      "id": "es_055",
+      "expenseId": "e_home_furniture",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "owedCents": 2250
+    },
+    {
+      "id": "es_056",
+      "expenseId": "e_home_furniture",
+      "userId": "u_carol",
+      "owedCents": 4500
+    },
+    {
+      "id": "es_057",
+      "expenseId": "e_home_furniture",
+      "userId": "u_dave",
+      "owedCents": 6750
+    },
+    {
+      "id": "es_058",
+      "expenseId": "e_home_coffee",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "owedCents": 42
+    },
+    {
+      "id": "es_059",
+      "expenseId": "e_home_coffee",
+      "userId": "u_carol",
+      "owedCents": 42
+    },
+    {
+      "id": "es_060",
+      "expenseId": "e_home_coffee",
+      "userId": "u_dave",
+      "owedCents": 41
+    },
+    {
+      "id": "es_061",
+      "expenseId": "e_euro_train",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "owedCents": 1000
+    },
+    {
+      "id": "es_062",
+      "expenseId": "e_euro_train",
+      "userId": "u_eve",
+      "owedCents": 2290
+    },
+    {
+      "id": "es_063",
+      "expenseId": "e_euro_rounding",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "owedCents": 1
+    },
+    {
+      "id": "es_064",
+      "expenseId": "e_euro_rounding",
+      "userId": "u_eve",
+      "owedCents": 0
+    },
+    {
+      "id": "es_065",
+      "expenseId": "e_solo_cent",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "owedCents": 1
+    },
+    {
+      "id": "es_066",
+      "expenseId": "e_solo_max",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "owedCents": 2147483647
+    },
+    {
+      "id": "es_067",
+      "expenseId": "e_guest_shared",
+      "userId": "u_guest",
+      "owedCents": 499
+    },
+    {
+      "id": "es_068",
+      "expenseId": "e_guest_shared",
+      "userId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "owedCents": 500
     }
   ],
-
   "settlement": [
     {
-      "id": "s_1",
-      "groupId": "g_trip",
+      "id": "s_receipt_partial",
+      "groupId": "g_receipt_lab",
       "fromUserId": "u_bob",
       "toUserId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
-      "amountCents": 30000,
-      "date": "2026-11-05T09:00:00Z",
-      "note": "Riad share"
+      "amountCents": 35000,
+      "date": "2019-01-20T09:00:00Z",
+      "note": "Partial repayment for shared purchases"
     },
     {
-      "id": "s_2",
+      "id": "s_home",
       "groupId": "g_home",
       "fromUserId": "u_dave",
       "toUserId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
       "amountCents": 20000,
-      "date": "2026-11-14T09:00:00Z",
+      "date": "2026-11-23T12:00:00Z",
       "note": null
     },
     {
-      "id": "s_yassin_trip",
-      "groupId": "g_yassin_trip",
-      "fromUserId": "u_bob",
+      "id": "s_euro",
+      "groupId": "g_euro_trip",
+      "fromUserId": "u_eve",
       "toUserId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
-      "amountCents": 12000,
-      "date": "2026-11-18T09:00:00Z",
-      "note": "Dinner share"
+      "amountCents": 1000,
+      "date": "2026-10-05T10:00:00Z",
+      "note": "Train tickets"
+    },
+    {
+      "id": "s_guest",
+      "groupId": "g_guest",
+      "fromUserId": "u_guest",
+      "toUserId": "Ew9Obn6JvGXN1pENNy6zLXbVOyQcazS6",
+      "amountCents": 100,
+      "date": "2026-11-26T18:00:00Z",
+      "note": "Cash"
     }
   ],
-
   "receipt": [
     {
-      "id": "r_1",
-      "expenseId": "e_dinner",
-      "imagePath": "receipts/dinner-marrakech.jpg",
+      "id": "r_receipt_01",
+      "expenseId": "e_receipt_01",
+      "imagePath": "/data/receipts/receipt-1.jpg",
       "parsedData": {
-        "merchant": "Café Atlas",
-        "total": 450.0,
-        "currency": "MAD",
+        "schemaVersion": 1,
+        "source": {
+          "dataset": "SROIE datasetv2",
+          "file": "receipt-1.jpg"
+        },
+        "status": "parsed",
+        "needsReview": false,
+        "merchant": "OJC MARKETING SDN BHD",
+        "merchantAddress": "NO 2 & 4, JALAN BAYU 4, BANDAR SERI ALAM, JOHOR",
+        "receiptNumber": "PEGIV-1030765",
+        "date": "2019-01-15T11:05:16+08:00",
+        "currency": "MYR",
+        "subtotalCents": 19300,
+        "discountCents": 0,
+        "serviceChargeCents": 0,
+        "taxCents": 0,
+        "taxBreakdown": [
+          {
+            "code": "SR",
+            "ratePercent": 6,
+            "baseCents": 19300,
+            "taxCents": 0,
+            "includedInTotal": true
+          }
+        ],
+        "roundingCents": 0,
+        "totalCents": 19300,
+        "payment": {
+          "method": "card",
+          "amountTenderedCents": 19300,
+          "changeCents": 0
+        },
         "items": [
-          { "name": "Tagine", "price": 180.0 },
-          { "name": "Couscous", "price": 150.0 },
-          { "name": "Mint tea x3", "price": 120.0 }
+          {
+            "description": "King's safety shoes KWD B05",
+            "quantity": 1,
+            "unitPriceCents": 19300,
+            "totalCents": 19300
+          }
+        ],
+        "qualityFlags": [
+          "faint_scan",
+          "duplicate_copy"
+        ],
+        "warnings": []
+      },
+      "confidence": 0.98
+    },
+    {
+      "id": "r_receipt_02",
+      "expenseId": "e_receipt_02",
+      "imagePath": "/data/receipts/receipt-2.jpg",
+      "parsedData": {
+        "schemaVersion": 1,
+        "source": {
+          "dataset": "SROIE datasetv2",
+          "file": "receipt-2.jpg"
+        },
+        "status": "parsed",
+        "needsReview": false,
+        "merchant": "OJC MARKETING SDN BHD",
+        "merchantAddress": "NO 2 & 4, JALAN BAYU 4, BANDAR SERI ALAM, JOHOR",
+        "receiptNumber": "PEGIV-1030531",
+        "date": "2019-01-02T14:47:14+08:00",
+        "currency": "MYR",
+        "subtotalCents": 17000,
+        "discountCents": 0,
+        "serviceChargeCents": 0,
+        "taxCents": null,
+        "taxBreakdown": [],
+        "roundingCents": 0,
+        "totalCents": 17000,
+        "payment": {
+          "method": "card",
+          "amountTenderedCents": 17000,
+          "changeCents": 0
+        },
+        "items": [
+          {
+            "description": "King's safety shoes KWD 805",
+            "quantity": 1,
+            "unitPriceCents": 17000,
+            "totalCents": 17000
+          }
+        ],
+        "qualityFlags": [
+          "clean_thermal_print",
+          "tax_detail_missing"
+        ],
+        "warnings": [
+          "Tax detail is not legible or not present in the source image."
         ]
+      },
+      "confidence": 0.96
+    },
+    {
+      "id": "r_receipt_03",
+      "expenseId": "e_receipt_03",
+      "imagePath": "/data/receipts/receipt-3.jpg",
+      "parsedData": {
+        "schemaVersion": 1,
+        "source": {
+          "dataset": "SROIE datasetv2",
+          "file": "receipt-3.jpg"
+        },
+        "status": "parsed",
+        "needsReview": false,
+        "merchant": "GOGIANT ENGINEERING (M) SDN BHD",
+        "merchantAddress": "NO.59 JALAN PERMAS 9/5, JOHOR BAHRU",
+        "receiptNumber": "CS00022258",
+        "date": "2018-02-09T08:32:00+08:00",
+        "currency": "MYR",
+        "subtotalCents": 41150,
+        "discountCents": 0,
+        "serviceChargeCents": 0,
+        "taxCents": 2469,
+        "taxBreakdown": [
+          {
+            "code": "SR",
+            "ratePercent": 6,
+            "baseCents": 41150,
+            "taxCents": 2469,
+            "includedInTotal": true
+          }
+        ],
+        "roundingCents": 1,
+        "totalCents": 43620,
+        "payment": {
+          "method": "cash",
+          "amountTenderedCents": 43620,
+          "changeCents": 0
+        },
+        "items": [
+          {
+            "description": "SR Ceramic cap",
+            "quantity": 5,
+            "unitPriceCents": 350,
+            "totalCents": 1750
+          },
+          {
+            "description": "S/Steel 1/2 street elbow",
+            "quantity": 30,
+            "unitPriceCents": 380,
+            "totalCents": 11400
+          },
+          {
+            "description": "Starweld red head tungsten rod",
+            "quantity": 1,
+            "unitPriceCents": 5500,
+            "totalCents": 5500
+          },
+          {
+            "description": "Cutting disc",
+            "quantity": 3,
+            "unitPriceCents": 3300,
+            "totalCents": 9900
+          },
+          {
+            "description": "Welding gel 1kg",
+            "quantity": 2,
+            "unitPriceCents": 4300,
+            "totalCents": 8600
+          },
+          {
+            "description": "13.5 inch welding glove",
+            "quantity": 4,
+            "unitPriceCents": 1000,
+            "totalCents": 4000
+          }
+        ],
+        "qualityFlags": [
+          "long_document",
+          "faint_scan",
+          "rounding_adjustment"
+        ],
+        "warnings": []
+      },
+      "confidence": 0.84
+    },
+    {
+      "id": "r_receipt_04",
+      "expenseId": "e_receipt_04",
+      "imagePath": "/data/receipts/receipt-4.jpg",
+      "parsedData": {
+        "schemaVersion": 1,
+        "source": {
+          "dataset": "SROIE datasetv2",
+          "file": "receipt-4.jpg"
+        },
+        "status": "parsed",
+        "needsReview": false,
+        "merchant": "PETRON BKT LANJAN SB / ALSERAH ENTERPRISE",
+        "merchantAddress": "KM 458.4 BKT LANJAN UTARA, SG BULOH",
+        "receiptNumber": "19729058",
+        "date": "2018-02-01T16:43:17+08:00",
+        "currency": "MYR",
+        "subtotalCents": 462,
+        "discountCents": 0,
+        "serviceChargeCents": 0,
+        "taxCents": 28,
+        "taxBreakdown": [
+          {
+            "code": "SR",
+            "ratePercent": 6,
+            "baseCents": 462,
+            "taxCents": 28,
+            "includedInTotal": true
+          }
+        ],
+        "roundingCents": 0,
+        "totalCents": 490,
+        "payment": {
+          "method": "cash",
+          "amountTenderedCents": 500,
+          "changeCents": 10
+        },
+        "items": [
+          {
+            "description": "Double mint tea",
+            "quantity": 2,
+            "unitPriceCents": 150,
+            "totalCents": 300
+          },
+          {
+            "description": "Vanilla sandwich",
+            "quantity": 1,
+            "unitPriceCents": 190,
+            "totalCents": 190
+          }
+        ],
+        "qualityFlags": [
+          "wrinkled_paper",
+          "low_contrast"
+        ],
+        "warnings": []
+      },
+      "confidence": 0.78
+    },
+    {
+      "id": "r_receipt_05",
+      "expenseId": "e_receipt_05",
+      "imagePath": "/data/receipts/receipt-5.jpg",
+      "parsedData": {
+        "schemaVersion": 1,
+        "source": {
+          "dataset": "SROIE datasetv2",
+          "file": "receipt-5.jpg"
+        },
+        "status": "parsed",
+        "needsReview": false,
+        "merchant": "SIN LIANHAP SDN BHD",
+        "merchantAddress": "LOT 13, JALAN IPOH, KG BATU 30, SELANGOR",
+        "receiptNumber": "H0003939",
+        "date": "2018-02-05T00:00:00+08:00",
+        "currency": "MYR",
+        "subtotalCents": 689,
+        "discountCents": 0,
+        "serviceChargeCents": 0,
+        "taxCents": 41,
+        "taxBreakdown": [
+          {
+            "code": "SR",
+            "ratePercent": 6,
+            "baseCents": 689,
+            "taxCents": 41,
+            "includedInTotal": true
+          }
+        ],
+        "roundingCents": 0,
+        "totalCents": 730,
+        "payment": {
+          "method": "cash",
+          "amountTenderedCents": 730,
+          "changeCents": 0
+        },
+        "items": [
+          {
+            "description": "PPD 4MM DENIM",
+            "quantity": 1,
+            "unitPriceCents": 200,
+            "totalCents": 200
+          },
+          {
+            "description": "6023 garden item",
+            "quantity": 1,
+            "unitPriceCents": 530,
+            "totalCents": 530
+          }
+        ],
+        "qualityFlags": [
+          "crumpled",
+          "stamp_overlap"
+        ],
+        "warnings": []
+      },
+      "confidence": 0.73
+    },
+    {
+      "id": "r_receipt_06",
+      "expenseId": "e_receipt_06",
+      "imagePath": "/data/receipts/receipt-6.jpg",
+      "parsedData": {
+        "schemaVersion": 1,
+        "source": {
+          "dataset": "SROIE datasetv2",
+          "file": "receipt-6.jpg"
+        },
+        "status": "needs_review",
+        "needsReview": true,
+        "merchant": "CROSS CHANNEL NETWORK SDN BHD",
+        "merchantAddress": "47, JALAN MERANTI 1, BANDAR UTAMA BATANG KALI",
+        "receiptNumber": "BTG-052332",
+        "date": "2018-01-29T16:40:00+08:00",
+        "currency": "MYR",
+        "subtotalCents": 600,
+        "discountCents": 0,
+        "serviceChargeCents": 0,
+        "taxCents": 36,
+        "taxBreakdown": [
+          {
+            "code": "SR",
+            "ratePercent": 6,
+            "baseCents": 600,
+            "taxCents": 36,
+            "includedInTotal": true
+          }
+        ],
+        "roundingCents": -1,
+        "totalCents": null,
+        "payment": {
+          "method": "cash",
+          "amountTenderedCents": 1000,
+          "changeCents": 365
+        },
+        "items": [
+          {
+            "description": "Schneider E15R 13A switch socket outlet",
+            "quantity": 1,
+            "unitPriceCents": 636,
+            "totalCents": 636
+          }
+        ],
+        "qualityFlags": [
+          "faded_print",
+          "rounding_conflict",
+          "needs_human_review"
+        ],
+        "warnings": [
+          "The receipt shows both RM 6.36 and a rounded payable total of RM 6.35."
+        ],
+        "candidateTotalCents": [
+          636,
+          635
+        ],
+        "reviewedTotalCents": 635
+      },
+      "confidence": 0.56
+    },
+    {
+      "id": "r_receipt_07",
+      "expenseId": "e_receipt_07",
+      "imagePath": "/data/receipts/receipt-7.jpg",
+      "parsedData": {
+        "schemaVersion": 1,
+        "source": {
+          "dataset": "SROIE datasetv2",
+          "file": "receipt-7.jpg"
+        },
+        "status": "parsed",
+        "needsReview": false,
+        "merchant": "FUYI MINI MARKET",
+        "merchantAddress": "NO 43-45-47G, TAMAN SERI JATI, KUALA SELANGOR",
+        "receiptNumber": "1CR0576494",
+        "date": "2018-01-25T13:22:56+08:00",
+        "currency": "MYR",
+        "subtotalCents": 849,
+        "discountCents": 0,
+        "serviceChargeCents": 0,
+        "taxCents": 51,
+        "taxBreakdown": [
+          {
+            "code": "SR",
+            "ratePercent": 6,
+            "baseCents": 849,
+            "taxCents": 51,
+            "includedInTotal": true
+          }
+        ],
+        "roundingCents": 0,
+        "totalCents": 900,
+        "payment": {
+          "method": "cash",
+          "amountTenderedCents": 5000,
+          "changeCents": 4100
+        },
+        "items": [
+          {
+            "description": "013 Summer cup 48x230ml",
+            "quantity": 1,
+            "unitPriceCents": 849,
+            "totalCents": 849
+          }
+        ],
+        "qualityFlags": [
+          "watermark_overlap",
+          "clear_total"
+        ],
+        "warnings": []
       },
       "confidence": 0.92
     },
     {
-      "id": "r_yassin_dinner",
-      "expenseId": "e_yassin_dinner",
-      "imagePath": "receipts/rabat-dinner.jpg",
+      "id": "r_receipt_08",
+      "expenseId": "e_receipt_08",
+      "imagePath": "/data/receipts/receipt-8.jpg",
       "parsedData": {
-        "merchant": "Cafe Medina",
-        "total": 360.0,
-        "currency": "MAD",
+        "schemaVersion": 1,
+        "source": {
+          "dataset": "SROIE datasetv2",
+          "file": "receipt-8.jpg"
+        },
+        "status": "parsed",
+        "needsReview": false,
+        "merchant": "PERNIAGAAN ZHENG HUI",
+        "merchantAddress": "NO.59 JALAN PERMAS 9/6, JOHOR BAHRU",
+        "receiptNumber": "CS00085298",
+        "date": "2018-03-16T17:34:00+08:00",
+        "currency": "MYR",
+        "subtotalCents": 755,
+        "discountCents": 0,
+        "serviceChargeCents": 0,
+        "taxCents": 45,
+        "taxBreakdown": [
+          {
+            "code": "SR",
+            "ratePercent": 6,
+            "baseCents": 755,
+            "taxCents": 45,
+            "includedInTotal": true
+          }
+        ],
+        "roundingCents": 0,
+        "totalCents": 800,
+        "payment": {
+          "method": "cash",
+          "amountTenderedCents": 800,
+          "changeCents": 0
+        },
         "items": [
-          { "name": "Dinner", "price": 300.0 },
-          { "name": "Drinks", "price": 60.0 }
+          {
+            "description": "Car parking coupon",
+            "quantity": 1,
+            "unitPriceCents": 755,
+            "totalCents": 755
+          }
+        ],
+        "qualityFlags": [
+          "low_resolution",
+          "small_text"
+        ],
+        "warnings": []
+      },
+      "confidence": 0.69
+    },
+    {
+      "id": "r_receipt_09",
+      "expenseId": "e_receipt_09",
+      "imagePath": "/data/receipts/receipt-9.jpg",
+      "parsedData": {
+        "schemaVersion": 1,
+        "source": {
+          "dataset": "SROIE datasetv2",
+          "file": "receipt-9.jpg"
+        },
+        "status": "parsed",
+        "needsReview": false,
+        "merchant": "UN IHAKKA INTERNATIONAL SDN BHD / BAR WANG RICE",
+        "merchantAddress": "12, JALAN TAMPOI 7/4, JOHOR BAHRU",
+        "receiptNumber": "OR18032102170360",
+        "date": "2018-03-21T17:59:00+08:00",
+        "currency": "MYR",
+        "subtotalCents": 821,
+        "discountCents": 0,
+        "serviceChargeCents": 0,
+        "taxCents": 49,
+        "taxBreakdown": [
+          {
+            "code": "SR",
+            "ratePercent": 6,
+            "baseCents": 821,
+            "taxCents": 49,
+            "includedInTotal": true
+          }
+        ],
+        "roundingCents": 0,
+        "totalCents": 870,
+        "payment": {
+          "method": "cash",
+          "amountTenderedCents": 870,
+          "changeCents": 0
+        },
+        "items": [
+          {
+            "description": "Yong Tau Foo (S)",
+            "quantity": 1,
+            "unitPriceCents": 160,
+            "totalCents": 160
+          },
+          {
+            "description": "1 Meat + 3 Vege",
+            "quantity": 1,
+            "unitPriceCents": 710,
+            "totalCents": 710
+          }
+        ],
+        "qualityFlags": [
+          "large_whitespace",
+          "faint_scan"
+        ],
+        "warnings": []
+      },
+      "confidence": 0.88
+    },
+    {
+      "id": "r_receipt_10",
+      "expenseId": "e_receipt_10",
+      "imagePath": "/data/receipts/receipt-10.jpg",
+      "parsedData": {
+        "schemaVersion": 1,
+        "source": {
+          "dataset": "SROIE datasetv2",
+          "file": "receipt-10.jpg"
+        },
+        "status": "parsed",
+        "needsReview": false,
+        "merchant": "UN IHAKKA INTERNATIONAL SDN BHD / BAR WANG RICE",
+        "merchantAddress": "12, JALAN TAMPOI 7/4, JOHOR BAHRU",
+        "receiptNumber": "OR18033002170384",
+        "date": "2018-03-30T18:17:00+08:00",
+        "currency": "MYR",
+        "subtotalCents": 774,
+        "discountCents": 0,
+        "serviceChargeCents": 0,
+        "taxCents": 46,
+        "taxBreakdown": [
+          {
+            "code": "SR",
+            "ratePercent": 6,
+            "baseCents": 774,
+            "taxCents": 46,
+            "includedInTotal": true
+          }
+        ],
+        "roundingCents": 0,
+        "totalCents": 820,
+        "payment": {
+          "method": "cash",
+          "amountTenderedCents": 820,
+          "changeCents": 0
+        },
+        "items": [
+          {
+            "description": "1 Meat + 3 Vege",
+            "quantity": 1,
+            "unitPriceCents": 710,
+            "totalCents": 710
+          },
+          {
+            "description": "Vegetable",
+            "quantity": 1,
+            "unitPriceCents": 110,
+            "totalCents": 110
+          }
+        ],
+        "qualityFlags": [
+          "large_whitespace",
+          "faint_scan"
+        ],
+        "warnings": []
+      },
+      "confidence": 0.86
+    },
+    {
+      "id": "r_receipt_11",
+      "expenseId": "e_receipt_11",
+      "imagePath": "/data/receipts/receipt-11.jpg",
+      "parsedData": {
+        "schemaVersion": 1,
+        "source": {
+          "dataset": "SROIE datasetv2",
+          "file": "receipt-11.jpg"
+        },
+        "status": "parsed",
+        "needsReview": false,
+        "merchant": "SOON HUAT MACHINERY ENTERPRISE",
+        "merchantAddress": "NO.53 JALAN PUTRA 1, JOHOR BAHRU",
+        "receiptNumber": "CS00004040",
+        "date": "2019-01-11T09:44:00+08:00",
+        "currency": "MYR",
+        "subtotalCents": 32700,
+        "discountCents": 0,
+        "serviceChargeCents": 0,
+        "taxCents": null,
+        "taxBreakdown": [],
+        "roundingCents": 0,
+        "totalCents": 32700,
+        "payment": {
+          "method": "cash",
+          "amountTenderedCents": 32700,
+          "changeCents": 0
+        },
+        "items": [
+          {
+            "description": "Repair engine power sprayer",
+            "quantity": 1,
+            "unitPriceCents": 8000,
+            "totalCents": 8000
+          },
+          {
+            "description": "Giant 606 overflow assembly",
+            "quantity": 1,
+            "unitPriceCents": 16000,
+            "totalCents": 16000
+          },
+          {
+            "description": "Engine oil",
+            "quantity": 1,
+            "unitPriceCents": 1700,
+            "totalCents": 1700
+          },
+          {
+            "description": "Grease for tools 40ml",
+            "quantity": 1,
+            "unitPriceCents": 1000,
+            "totalCents": 1000
+          },
+          {
+            "description": "EY20 plug champion",
+            "quantity": 1,
+            "unitPriceCents": 600,
+            "totalCents": 600
+          },
+          {
+            "description": "Starter tali",
+            "quantity": 1,
+            "unitPriceCents": 800,
+            "totalCents": 800
+          },
+          {
+            "description": "EY20 starter handle",
+            "quantity": 1,
+            "unitPriceCents": 1000,
+            "totalCents": 1000
+          },
+          {
+            "description": "HD40 1L cotin",
+            "quantity": 2,
+            "unitPriceCents": 1800,
+            "totalCents": 3600
+          }
+        ],
+        "qualityFlags": [
+          "dense_line_items",
+          "thermal_print",
+          "tax_detail_missing"
+        ],
+        "warnings": [
+          "Tax detail is not legible or not present in the source image."
         ]
       },
+      "confidence": null
+    },
+    {
+      "id": "r_receipt_12",
+      "expenseId": "e_receipt_12",
+      "imagePath": "/data/receipts/receipt-12.jpg",
+      "parsedData": {
+        "schemaVersion": 1,
+        "source": {
+          "dataset": "SROIE datasetv2",
+          "file": "receipt-12.jpg"
+        },
+        "status": "parsed",
+        "needsReview": false,
+        "merchant": "IKANO HANDEL SDN BHD / IKEA CHERAS",
+        "merchantAddress": "NO 2A JALAN COCHRANE, KUALA LUMPUR",
+        "receiptNumber": "000000011000140428",
+        "date": "2017-08-09T13:06:00+08:00",
+        "currency": "MYR",
+        "subtotalCents": 9416,
+        "discountCents": 0,
+        "serviceChargeCents": 0,
+        "taxCents": 564,
+        "taxBreakdown": [
+          {
+            "code": "SR",
+            "ratePercent": 6,
+            "baseCents": 9416,
+            "taxCents": 564,
+            "includedInTotal": true
+          }
+        ],
+        "roundingCents": 0,
+        "totalCents": 9980,
+        "payment": {
+          "method": "card",
+          "amountTenderedCents": 9980,
+          "changeCents": 0
+        },
+        "items": [
+          {
+            "description": "Bagis coat-hanger CH",
+            "quantity": 2,
+            "unitPriceCents": 490,
+            "totalCents": 980
+          },
+          {
+            "description": "Teodores CH",
+            "quantity": 1,
+            "unitPriceCents": 9000,
+            "totalCents": 9000
+          }
+        ],
+        "qualityFlags": [
+          "barcode",
+          "low_contrast"
+        ],
+        "warnings": []
+      },
       "confidence": 0.94
+    },
+    {
+      "id": "r_receipt_13",
+      "expenseId": "e_receipt_13",
+      "imagePath": "/data/receipts/receipt-13.jpg",
+      "parsedData": {
+        "schemaVersion": 1,
+        "source": {
+          "dataset": "SROIE datasetv2",
+          "file": "receipt-13.jpg"
+        },
+        "status": "needs_review",
+        "needsReview": true,
+        "merchant": "CHILI'S GRILL & BAR KLCC",
+        "merchantAddress": "KUALA LUMPUR CITY CENTRE",
+        "receiptNumber": "TBL64/1",
+        "date": "2017-12-30T18:40:57+08:00",
+        "currency": "MYR",
+        "subtotalCents": 8780,
+        "discountCents": 0,
+        "serviceChargeCents": 878,
+        "taxCents": 581,
+        "taxBreakdown": [
+          {
+            "code": "SR",
+            "ratePercent": 6,
+            "baseCents": 8780,
+            "taxCents": 581,
+            "includedInTotal": true
+          }
+        ],
+        "roundingCents": 1,
+        "totalCents": 10240,
+        "payment": null,
+        "items": [
+          {
+            "description": "Pineapple juice",
+            "quantity": 1,
+            "unitPriceCents": 1295,
+            "totalCents": 1295
+          },
+          {
+            "description": "Tostada chips",
+            "quantity": 1,
+            "unitPriceCents": 1695,
+            "totalCents": 1695
+          },
+          {
+            "description": "Chicken bowl",
+            "quantity": 1,
+            "unitPriceCents": 2995,
+            "totalCents": 2995
+          },
+          {
+            "description": "Margarita chicken",
+            "quantity": 1,
+            "unitPriceCents": 2795,
+            "totalCents": 2795
+          }
+        ],
+        "qualityFlags": [
+          "handwritten_total",
+          "folded_paper",
+          "printed_and_handwritten_totals"
+        ],
+        "warnings": [
+          "Printed total is RM 102.39; handwritten final amount is RM 102.40."
+        ],
+        "candidateTotalCents": [
+          10239,
+          10240
+        ],
+        "reviewedTotalCents": 10240
+      },
+      "confidence": 0.58
+    },
+    {
+      "id": "r_receipt_14",
+      "expenseId": "e_receipt_14",
+      "imagePath": "/data/receipts/receipt-14.jpg",
+      "parsedData": {
+        "schemaVersion": 1,
+        "source": {
+          "dataset": "SROIE datasetv2",
+          "file": "receipt-14.jpg"
+        },
+        "status": "parsed",
+        "needsReview": false,
+        "merchant": "SWEET FOREST CAFE",
+        "merchantAddress": "NO 21, JLN BUNGA KANTAN, KUALA LUMPUR",
+        "receiptNumber": "593101",
+        "date": "2018-02-14T13:02:42+08:00",
+        "currency": "MYR",
+        "subtotalCents": 2858,
+        "discountCents": 0,
+        "serviceChargeCents": 0,
+        "taxCents": 172,
+        "taxBreakdown": [
+          {
+            "code": "SR",
+            "ratePercent": 6,
+            "baseCents": 2858,
+            "taxCents": 172,
+            "includedInTotal": true
+          }
+        ],
+        "roundingCents": 0,
+        "totalCents": 3030,
+        "payment": {
+          "method": "cash",
+          "amountTenderedCents": 5000,
+          "changeCents": 1970
+        },
+        "items": [
+          {
+            "description": "Smoked duck spaghetti",
+            "quantity": 1,
+            "unitPriceCents": 1250,
+            "totalCents": 1250
+          },
+          {
+            "description": "Hot green tea",
+            "quantity": 1,
+            "unitPriceCents": 300,
+            "totalCents": 300
+          },
+          {
+            "description": "Coffee (hot)",
+            "quantity": 1,
+            "unitPriceCents": 490,
+            "totalCents": 490
+          },
+          {
+            "description": "Rendang chicken rice",
+            "quantity": 1,
+            "unitPriceCents": 990,
+            "totalCents": 990
+          }
+        ],
+        "qualityFlags": [
+          "wrinkled_paper",
+          "clear_total"
+        ],
+        "warnings": []
+      },
+      "confidence": 0.93
+    },
+    {
+      "id": "r_receipt_15",
+      "expenseId": "e_receipt_15",
+      "imagePath": "/data/receipts/receipt-15.jpg",
+      "parsedData": {
+        "schemaVersion": 1,
+        "source": {
+          "dataset": "SROIE datasetv2",
+          "file": "receipt-15.jpg"
+        },
+        "status": "parsed",
+        "needsReview": false,
+        "merchant": "AL MENDIS - THE MINES",
+        "merchantAddress": "THE MINES MALL, SRI KEMBANGAN",
+        "receiptNumber": "116455 / V001-515592",
+        "date": "2018-03-21T13:29:51+08:00",
+        "currency": "MYR",
+        "subtotalCents": 4130,
+        "discountCents": 0,
+        "serviceChargeCents": 413,
+        "taxCents": 273,
+        "taxBreakdown": [
+          {
+            "code": "SR",
+            "ratePercent": 6,
+            "baseCents": 4130,
+            "taxCents": 273,
+            "includedInTotal": true
+          }
+        ],
+        "roundingCents": -1,
+        "totalCents": 4815,
+        "payment": {
+          "method": "cash",
+          "amountTenderedCents": 5000,
+          "changeCents": 185
+        },
+        "items": [
+          {
+            "description": "Maghoul lamb with 1SI",
+            "quantity": 1,
+            "unitPriceCents": 2250,
+            "totalCents": 2250
+          },
+          {
+            "description": "Garden salad (S)",
+            "quantity": 1,
+            "unitPriceCents": 590,
+            "totalCents": 590
+          },
+          {
+            "description": "Tea pot big",
+            "quantity": 1,
+            "unitPriceCents": 1290,
+            "totalCents": 1290
+          }
+        ],
+        "qualityFlags": [
+          "long_receipt",
+          "service_charge",
+          "rounding_adjustment"
+        ],
+        "warnings": []
+      },
+      "confidence": 0.87
     }
   ]
 }

@@ -35,6 +35,7 @@ interface AddExpenseDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSaved?: () => void;
+  initialGroupId?: string;
 }
 
 // Selected chips, rows and the primary button use the orange accent #fb923c.
@@ -59,6 +60,7 @@ export function AddExpenseDialog({
   open,
   onOpenChange,
   onSaved,
+  initialGroupId,
 }: AddExpenseDialogProps) {
   const [groups, setGroups] = useState<GroupListItem[]>([]);
   const [members, setMembers] = useState<GroupMemberOption[]>([]);
@@ -84,7 +86,11 @@ export function AddExpenseDialog({
       .then(({ groups: result }) => {
         if (!active) return;
         setGroups(result);
-        setGroupId((current) => current || result[0]?.id || "");
+        setGroupId((current) =>
+          initialGroupId && result.some(({ id }) => id === initialGroupId)
+            ? initialGroupId
+            : current || result[0]?.id || "",
+        );
       })
       .catch((loadError: unknown) => {
         if (active) {
@@ -98,7 +104,7 @@ export function AddExpenseDialog({
     return () => {
       active = false;
     };
-  }, [open]);
+  }, [initialGroupId, open]);
 
   useEffect(() => {
     if (!open || !groupId) return;

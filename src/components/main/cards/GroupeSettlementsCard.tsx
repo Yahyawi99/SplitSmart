@@ -56,7 +56,7 @@ export function GroupSettlementsCard({
     <Card className="w-full border border-(--text-dim)/50 bg-(--bg-sidebar) text-primary ring-0 rounded-xl">
       <CardHeader className="pb-3">
         <CardTitle className="text-xl font-bold tracking-wider text-(--text-primary)">
-          Others in this group
+          Settlement history
         </CardTitle>
       </CardHeader>
       <CardContent>

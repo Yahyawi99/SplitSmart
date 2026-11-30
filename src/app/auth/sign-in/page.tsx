@@ -12,7 +12,7 @@ export default function SignIn() {
   const router = useRouter();
 
   useEffect(() => {
-    if (session?.user) {
+    if (session?.user && !session?.user.isAnonymous) {
       router.push("/groups");
       return;
     }

@@ -5,7 +5,6 @@ import SignUpForm from "@/components/forms/sign-up/Sign-up-form";
 import { Logo } from "@/components/shared";
 import { useSession } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
-// import { getBrowserTheme } from "@/utils/getBrowserTheme";
 
 export default function SignUp() {
   const [theme, setTheme] = useState("light");
@@ -13,28 +12,12 @@ export default function SignUp() {
   const router = useRouter();
 
   useEffect(() => {
-    if (session?.user) {
+    if (session?.user && !session?.user.isAnonymous) {
       router.push("/groups");
       return;
     }
   }, [session, router]);
 
-  // useEffect(() => {
-  //   if (typeof window !== "undefined") {
-  //     const storedTheme = localStorage.getItem("theme");
-  //     if (storedTheme) {
-  //       setTheme(storedTheme);
-  //     } else {
-  //       if (getBrowserTheme() === "dark") {
-  //         setTheme("dark");
-  //       } else {
-  //         setTheme("light");
-  //       }
-  //     }
-  //   }
-  // }, []);
-
-  // useAuthRedirect(session);
 
   return (
     <div
