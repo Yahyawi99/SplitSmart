@@ -3,6 +3,7 @@ export type GroupListItem = {
   name: string;
   currency: string;
   balanceCents: number;
+  canDelete: boolean;
 };
 
 export type GroupMemberOption = {

@@ -21,6 +21,10 @@ export class GroupRepository {
           id: true,
           name: true,
           currency: true,
+          members: {
+            where: { userId, active: true },
+            select: { role: true },
+          },
           expenses: {
             select: {
               amountCents: true,
@@ -77,6 +81,7 @@ export class GroupRepository {
         name: group.name,
         currency: group.currency,
         balanceCents,
+        canDelete: group.members.some((member) => member.role === GroupRole.OWNER),
       };
     });
 
