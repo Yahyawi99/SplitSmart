@@ -15,7 +15,7 @@ import {
 } from "@/components/main";
 import { Header } from "@/components/shared";
 import { getInitials } from "@/utils/initials";
-import { mapGroupToActivityItems, calculateUserBalance } from "@/utils/group-mapping";
+import { mapGroupExpensesToActivityItems, calculateUserBalance } from "@/utils/group-mapping";
 import type { GroupMemberInfo } from "@/types/group";
 
 export default async function GroupPage({
@@ -23,13 +23,16 @@ export default async function GroupPage({
   searchParams,
 }: {
   params: Promise<{ groupId: string }>;
-  searchParams: Promise<{ expensePage?: string }>;
+  searchParams: Promise<{ expensePage?: string; settlementPage?: string }>;
 }) {
   const { groupId } = await params;
-  const { expensePage: rawExpensePage } = await searchParams;
+  const { expensePage: rawExpensePage, settlementPage: rawSettlementPage } = await searchParams;
   const requestedPage = Number.parseInt(rawExpensePage ?? "1", 10);
   const expensePage = Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
   const expensesPerPage = 8;
+  const requestedSettlementPage = Number.parseInt(rawSettlementPage ?? "1", 10);
+  const settlementPage = Number.isInteger(requestedSettlementPage) && requestedSettlementPage > 0 ? requestedSettlementPage : 1;
+  const settlementsPerPage = 5;
 
   const session = await auth.api.getSession({
     headers: await headers(),
@@ -113,17 +116,31 @@ export default async function GroupPage({
     toUserName: s.receiver.name,
     note: s.note,
   })) ?? [];
+  const settlementCount = settlements.length;
+  const settlementPageCount = Math.max(1, Math.ceil(settlementCount / settlementsPerPage));
+  const currentSettlementPage = Math.min(settlementPage, settlementPageCount);
+  const settlementPageRows = await prisma.settlement.findMany({
+    where: { groupId },
+    include: { sender: true, receiver: true },
+    orderBy: [{ date: "desc" }, { id: "desc" }],
+    skip: (currentSettlementPage - 1) * settlementsPerPage,
+    take: settlementsPerPage,
+  });
 
-  const allItems = mapGroupToActivityItems(
+  const expenseItems = mapGroupExpensesToActivityItems(
     pageExpenses,
-    settlements,
-    group?.currency ?? "USD",
     { id: session.user.id, image: session.user.image ?? null },
   );
-  const settlementCount = settlements.length;
-  const settlementHistory = settlements.map((settlement) => ({
-    ...settlement,
+  const settlementHistory = settlementPageRows.map((settlement) => ({
+    id: settlement.id,
+    fromUserId: settlement.fromUserId,
+    fromUserName: settlement.sender.name,
+    fromUserImage: settlement.fromUserId === session.user.id ? session.user.image ?? settlement.sender.image : settlement.sender.image,
+    toUserId: settlement.toUserId,
+    toUserName: settlement.receiver.name,
+    amountCents: settlement.amountCents,
     date: settlement.date.toISOString(),
+    note: settlement.note,
   }));
 
   const memberBalances = members.map((member) => ({
@@ -177,16 +194,19 @@ export default async function GroupPage({
           <div className="w-full grid grid-cols-1 xl:grid-cols-3 gap-3 p-3 flex-wrap-reverse">
             <div className="grid grid-cols-1 gap-3 xl:col-span-2">
               <ActivityCard
-                items={allItems}
+                items={expenseItems}
                 expenseCount={expenseCount}
                 expensePage={currentExpensePage}
                 expensePageCount={expensePageCount}
-                settlementCount={settlementCount}
                 groupId={group.id}
               />
               <GroupSettlementsCard
                 settlements={settlementHistory}
                 currency={group.currency}
+                settlementCount={settlementCount}
+                settlementPage={currentSettlementPage}
+                settlementPageCount={settlementPageCount}
+                groupId={group.id}
               />
             </div>
 

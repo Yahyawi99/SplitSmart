@@ -112,6 +112,7 @@ export default function Groups() {
                 </div>
               ))}
             </Link>
+
             <button
               type="button"
               aria-label={group.canDelete ? `Delete ${group.name}` : `You must be an owner to delete ${group.name}`}
@@ -124,12 +125,15 @@ export default function Groups() {
             </button>
           </div>
         ))}
+
         {open && loading && (
           <p className="px-3 py-2 text-sm text-(--text-muted)">Loading groups...</p>
         )}
+
         {open && error && (
           <p className="px-3 py-2 text-sm text-(--accent-red)">Could not load groups.</p>
         )}
+
         {open && !loading && !error && groups.length === 0 && (
           <div className="flex flex-col items-center justify-center py-6 px-3 text-center">
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-(--text-muted)/10 text-(--text-muted) mb-2">
@@ -139,6 +143,7 @@ export default function Groups() {
             <p className="text-xs text-(--text-muted)">Create your first group to start splitting expenses.</p>
           </div>
         )}
+
         {open && hasMore && (
           <button
             type="button"
@@ -149,7 +154,9 @@ export default function Groups() {
             {loading ? "Loading..." : "Load more"}
           </button>
         )}
+        
       </SidebarGroupContent>
+
       <DeleteGroupDialog
         groupId={groupToDelete?.id ?? ""}
         groupName={groupToDelete?.name ?? ""}

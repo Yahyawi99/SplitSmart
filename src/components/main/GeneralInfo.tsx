@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { HandCoins, Plus } from "lucide-react";
 import { formatCurrency } from "@/utils/currency";
 import { AddExpenseDialog, SettleUpDialog } from "@/components/dialogs";
-import { Skeleton } from "@/components/ui/skeleton";
+import { GeneralInfoSkeleton } from "@/components/skeletons";
 import type { GroupMemberInfo } from "@/types/group";
 import { AddMemberDialog } from "@/components/dialogs/AddMemberDialog";
 
@@ -67,7 +67,7 @@ export function GeneralInfo({
             </Button>
             <Button
               onClick={() => setExpenseOpen(true)}
-              className="h-9 cursor-pointer rounded-lg bg-[#fb923c] px-4 text-sm font-semibold text-[#1a1208] hover:bg-[#fdab68]"
+              className="h-9 cursor-pointer rounded-lg bg-(--accent-btn) hover:bg-(--accent-btn-hover)/75 text-(--text-primary) px-4 text-sm font-semibold"
             >
               <Plus className="h-4 w-4" />
               Add expense
@@ -117,7 +117,14 @@ export function GeneralInfo({
             <span className="ml-3 text-(--text-secondary)">
               {members.length} members
             </span>
-            <Button type="button" variant="outline" size="sm" aria-label="Add member" onClick={() => setMemberOpen(true)} className="ml-2 h-7 gap-1 border-(--text-dim)/50 bg-transparent px-2 text-xs text-(--text-primary)">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              aria-label="Add member"
+              onClick={() => setMemberOpen(true)}
+              className="ml-2 h-7 gap-1 border-(--text-dim)/50 bg-transparent px-2 text-xs text-(--text-primary)"
+            >
               <Plus className="h-3.5 w-3.5" /> Add
             </Button>
           </div>
@@ -137,38 +144,15 @@ export function GeneralInfo({
         suggestions={settlementSuggestions}
         onSaved={() => router.refresh()}
       />
-      {groupId && <AddMemberDialog open={memberOpen} onOpenChange={setMemberOpen} groupId={groupId} onSaved={() => router.refresh()} />}
+      {groupId && (
+        <AddMemberDialog
+          open={memberOpen}
+          onOpenChange={setMemberOpen}
+          groupId={groupId}
+          onSaved={() => router.refresh()}
+        />
+      )}
     </div>
   );
 }
 
-const GeneralInfoSkeleton = () => {
-  return (
-    <div className="w-full bg-(--bg-base) text-(--text-primary) ">
-      <div className="px-4 mb-5">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex flex-col gap-2">
-            <Skeleton className="h-6 w-3/4" />
-            <Skeleton className="h-4 w-1/2" />
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <Skeleton className="h-9 w-20" />
-            <Skeleton className="h-9 w-20" />
-          </div>
-        </div>
-        <div className="mt-4 flex items-center gap-6 text-sm">
-          <Skeleton className="h-8 w-48" />
-          <Skeleton className="h-8 w-24" />
-          <div className="flex items-center">
-            <div className="flex -space-x-2">
-              {[1, 2, 3, 4].map((i) => (
-                <Skeleton key={i} className="h-7 w-7 rounded-full" />
-              ))}
-            </div>
-            <Skeleton className="ml-3 h-4 w-24" />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};

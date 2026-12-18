@@ -25,7 +25,7 @@ export function mapGroupExpensesToActivityItems(
   }[],
   currentUser?: { id: string; image: string | null },
 ): ExpenseActivityItem[] {
-  return expenses.map((e) => ({
+  return expenses.map((e): ExpenseActivityItem => ({
     id: e.id,
     type: "expense",
     title: e.description,
