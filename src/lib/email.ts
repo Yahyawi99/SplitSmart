@@ -228,22 +228,8 @@ export const generateEmailVerification = (verificationLink: string) => ({
 });
 
 // error handling
-const handleError = (error: unknown) => {
-  if (error instanceof Error) {
-    if (error.message.includes("EAUTH")) {
-      throw new Error(
-        "Email authentication failed. Please check your SMTP credentials.",
-      );
-    } else if (error.message.includes("ECONNREFUSED")) {
-      throw new Error(
-        "Failed to connect to email server. Please check your SMTP configuration.",
-      );
-    } else if (error.message.includes("ETIMEDOUT")) {
-      throw new Error(
-        "Email server connection timed out. Please try again later.",
-      );
-    }
-  }
+const handleError = (_error: unknown) => {
+  throw new Error("Email service is temporarily unavailable.");
 };
 
 // ==================
@@ -278,26 +264,7 @@ export class EmailService {
     } catch (error) {
       console.error("Failed to send OTP email:", error);
 
-      // more specific error messages
-      if (error instanceof Error) {
-        if (error.message.includes("EAUTH")) {
-          throw new Error(
-            "Email authentication failed. Please check your SMTP credentials.",
-          );
-        } else if (error.message.includes("ECONNREFUSED")) {
-          throw new Error(
-            "Failed to connect to email server. Please check your SMTP configuration.",
-          );
-        } else if (error.message.includes("ETIMEDOUT")) {
-          throw new Error(
-            "Email server connection timed out. Please try again later.",
-          );
-        }
-      }
-
-      throw new Error(
-        "Failed to send verification code. Please try again later.",
-      );
+      throw new Error("Email service is temporarily unavailable.");
     }
   }
 

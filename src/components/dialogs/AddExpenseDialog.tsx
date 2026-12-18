@@ -17,7 +17,6 @@ import { formatCurrency } from "@/utils/currency";
 import {
   DEFAULT_EXPENSE_CATEGORIES,
   EXPENSE_SPLIT_OPTIONS,
-  MEMBER_AVATAR_COLORS,
 } from "@/constants/expense";
 import { fetchGroups } from "@/services/groups/fetch-groups";
 import { fetchGroupMembers } from "@/services/groups/fetch-group-members";
@@ -29,6 +28,7 @@ import {
 import { getApiErrorMessage } from "@/utils/api-error";
 import { getLocalDateInputValue } from "@/utils/date";
 import type { GroupMemberOption, GroupListItem } from "@/types/group";
+import { UserAvatar } from "@/components/shared";
 import type { ExpenseSplitMode } from "@/types/expense";
 
 interface AddExpenseDialogProps {
@@ -42,18 +42,8 @@ interface AddExpenseDialogProps {
 const idleChip =
   "border-(--text-dim)/50 bg-(--bg-base) text-(--text-secondary) hover:border-(--text-muted)";
 
-function MemberAvatar({ name, index }: { name: string; index: number }) {
-  return (
-    <span
-      style={{
-        backgroundColor:
-          MEMBER_AVATAR_COLORS[index % MEMBER_AVATAR_COLORS.length],
-      }}
-      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold text-white"
-    >
-      {name.charAt(0).toUpperCase()}
-    </span>
-  );
+function MemberAvatar({ member }: { member: GroupMemberOption }) {
+  return <UserAvatar src={member.image} name={member.name} className="h-5 w-5 shrink-0" />;
 }
 
 export function AddExpenseDialog({
@@ -431,7 +421,7 @@ export function AddExpenseDialog({
           <fieldset className="space-y-2">
             <legend className={fieldLabel}>Paid by</legend>
             <div className="flex flex-wrap gap-2" role="radiogroup">
-              {members.map((member, index) => {
+              {members.map((member) => {
                 const on = member.id === payerId;
                 return (
                   <button
@@ -447,7 +437,7 @@ export function AddExpenseDialog({
                         : idleChip,
                     )}
                   >
-                    <MemberAvatar name={member.name} index={index} />
+                    <MemberAvatar member={member} />
                     {member.name}
                   </button>
                 );
@@ -486,7 +476,7 @@ export function AddExpenseDialog({
             </div>
 
             <div className="space-y-2">
-              {members.map((member, index) => {
+              {members.map((member) => {
                 const on = participantIds.includes(member.id);
                 const cents = on ? (owedCents[member.id] ?? 0) : 0;
                 return (
@@ -502,7 +492,7 @@ export function AddExpenseDialog({
                           : cn(idleChip, "opacity-70"),
                       )}
                     >
-                      <MemberAvatar name={member.name} index={index} />
+                      <MemberAvatar member={member} />
                       <span className="truncate">{member.name}</span>
                     </button>
 

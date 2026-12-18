@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useSidebar } from "@/components/ui/sidebar";
 import { signOutUser } from "@/services/auth/auth-service";
 import { useState } from "react";
+import { UserAvatar } from "@/components/shared";
 import { ConfirmDialog, SettingsDialog } from "@/components/dialogs";
 import {
   DropdownMenu,
@@ -63,17 +64,11 @@ export default function ProfileDropdown({
           className={`flex items-center gap-3 overflow-hidden cursor-pointer ${!open && "hidden"}`}
           onClick={handleSettingsClick}
         >
-          {user.avatarUrl ? (
-            <img
-              src={user.avatarUrl}
-              alt={user.name}
-              className="h-9 w-9 shrink-0 rounded-full border border-(--text-dim) object-cover"
-            />
-          ) : (
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-(--accent-btn)/30 bg-(--accent-btn)/25 text-sm font-semibold text-(--accent-btn)">
-              {user.name.slice(0, 2).toUpperCase()}
-            </div>
-          )}
+          <UserAvatar
+            src={user.avatarUrl}
+            name={user.name}
+            className="h-9 w-9 shrink-0 border border-(--text-dim)"
+          />
 
           <div className="flex flex-col truncate">
             <span className="truncate text-sm font-medium leading-tight">

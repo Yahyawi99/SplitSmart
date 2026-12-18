@@ -20,8 +20,8 @@ export function mapGroupToActivityItems(
     splitType: string;
     date: Date;
     payerId: string;
-    payer: { name: string | null };
-    splits: readonly { userId: string; owedCents: number; user: { name: string | null } }[];
+    payer: { name: string | null; image: string | null };
+    splits: readonly { userId: string; owedCents: number; user: { name: string | null; image: string | null } }[];
   }[],
   settlements: readonly {
     id: string;
@@ -29,11 +29,13 @@ export function mapGroupToActivityItems(
     date: Date;
     fromUserId: string;
     fromUserName: string | null;
+    fromUserImage: string | null;
     toUserId: string;
     toUserName: string | null;
     note: string | null;
   }[],
   groupCurrency: string,
+  currentUser?: { id: string; image: string | null },
 ): ActivityItem[] {
   const expenseItems: ActivityItem[] = expenses.map((e) => ({
     id: e.id,
@@ -43,6 +45,9 @@ export function mapGroupToActivityItems(
       id: e.payerId,
       name: e.payer.name,
       initials: getInitials(e.payer.name),
+      image: e.payerId === currentUser?.id
+        ? currentUser.image ?? e.payer.image
+        : e.payer.image,
     },
     date: formatDate(e.date),
     dateISO: e.date.toISOString().slice(0, 10),
@@ -51,7 +56,13 @@ export function mapGroupToActivityItems(
     category: e.category,
     badge: e.splitType,
     splitCount: e.splits.length,
-    includedMembers: e.splits.map((split) => ({ id: split.userId, name: split.user.name })),
+    includedMembers: e.splits.map((split) => ({
+      id: split.userId,
+      name: split.user.name,
+      image: split.userId === currentUser?.id
+        ? currentUser.image ?? split.user.image
+        : split.user.image,
+    })),
   }));
 
   const settlementItems: ActivityItem[] = settlements.map((s) => ({
@@ -62,6 +73,9 @@ export function mapGroupToActivityItems(
       id: s.fromUserId,
       name: s.fromUserName,
       initials: getInitials(s.fromUserName),
+      image: s.fromUserId === currentUser?.id
+        ? currentUser.image ?? s.fromUserImage
+        : s.fromUserImage,
     },
     date: formatDate(s.date),
     dateISO: s.date.toISOString().slice(0, 10),

@@ -61,8 +61,7 @@ export async function POST(request: Request) {
 
     return Response.json(expense, { status: 201 });
   } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "Failed to create expense";
-    return Response.json({ error: message }, { status: 400 });
+    console.error("Expense creation failed:", error);
+    return Response.json({ error: "Unable to create expense" }, { status: 500 });
   }
 }

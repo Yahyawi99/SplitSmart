@@ -7,13 +7,13 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { UserAvatar } from "@/components/shared";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowDownLeft, ShieldCheck } from "lucide-react";
 
 interface SuggestedSettlement {
   personName: string;
-  personInitials: string;
+  personImage: string | null;
   amount: string;
   onRecord?: () => void;
   loading?: boolean;
@@ -21,7 +21,7 @@ interface SuggestedSettlement {
 
 export function SuggestedSettlementsCard({
   personName = "Jordan Park",
-  personInitials = "JP",
+  personImage,
   amount = "$216.47",
   onRecord,
   loading = false,
@@ -67,11 +67,7 @@ export function SuggestedSettlementsCard({
       <CardContent>
         <div className="flex items-center justify-between rounded-lg bg-(--bg-active) p-3">
           <div className="flex items-center gap-3">
-            <Avatar className="h-8 w-8 border border-amber-500/30 bg-amber-500/20">
-              <AvatarFallback className="bg-amber-500/20 text-xs font-semibold text-amber-500">
-                {personInitials}
-              </AvatarFallback>
-            </Avatar>
+            <UserAvatar src={personImage} name={personName} className="h-8 w-8 border border-amber-500/30" />
             <div>
               <p className="text-xs font-medium text-primary">
                 <span className="font-semibold text-primary">{personName}</span>{" "}

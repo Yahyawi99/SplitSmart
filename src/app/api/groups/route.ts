@@ -20,6 +20,7 @@ export async function GET(request: Request) {
       session.user.id,
       page,
     );
+    
     return Response.json(result);
   } catch (error) {
     console.error("Failed to fetch groups:", error);

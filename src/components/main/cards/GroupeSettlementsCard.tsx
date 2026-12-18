@@ -1,15 +1,14 @@
 import { ArrowRight, HandCoins } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { UserAvatar } from "@/components/shared";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatCurrency } from "@/utils/currency";
-import { getInitials } from "@/utils/initials";
-import { getAvatarColor } from "@/utils/avatar-color";
 
 export interface SettlementHistoryItem {
   id: string;
   fromUserId: string;
   fromUserName: string | null;
+  fromUserImage: string | null;
   toUserId: string;
   toUserName: string | null;
   amountCents: number;
@@ -58,9 +57,7 @@ export function GroupSettlementsCard({
             {settlements.map((settlement) => (
               <article key={settlement.id} className="flex items-center justify-between gap-3 px-5 py-4 transition-colors hover:bg-(--bg-active)/50">
                 <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-                  <Avatar className={`h-9 w-9 shrink-0 ${getAvatarColor(settlement.fromUserId)}`}>
-                    <AvatarFallback className="text-xs font-semibold text-white">{getInitials(settlement.fromUserName)}</AvatarFallback>
-                  </Avatar>
+                  <UserAvatar src={settlement.fromUserImage} name={settlement.fromUserName} className="h-9 w-9 shrink-0" />
                   <div className="min-w-0">
                     <div className="flex min-w-0 items-center gap-1.5 text-sm">
                       <span className="max-w-24 truncate font-medium sm:max-w-40">{settlement.fromUserName || "Unknown member"}</span>

@@ -8,6 +8,7 @@ export type GroupListItem = {
 export type GroupMemberOption = {
   id: string;
   name: string;
+  image: string | null;
 };
 
 export type GroupsResponse = {
@@ -44,6 +45,7 @@ export type SetGroupMemberActiveInput = {
 export type GroupMemberInfo = {
   id: string;
   name: string | null;
+  image: string | null;
   initials: string;
   role: "OWNER" | "MEMBER";
   active: boolean;
@@ -67,6 +69,7 @@ export type GroupSettlementSummary = {
   date: string;
   fromUserId: string;
   fromUserName: string | null;
+  fromUserImage: string | null;
   toUserId: string;
   toUserName: string | null;
   note: string | null;

@@ -20,10 +20,16 @@ import type { GroupMemberInfo } from "@/types/group";
 
 export default async function GroupPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ groupId: string }>;
+  searchParams: Promise<{ expensePage?: string }>;
 }) {
   const { groupId } = await params;
+  const { expensePage: rawExpensePage } = await searchParams;
+  const requestedPage = Number.parseInt(rawExpensePage ?? "1", 10);
+  const expensePage = Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const expensesPerPage = 8;
 
   const session = await auth.api.getSession({
     headers: await headers(),
@@ -45,13 +51,6 @@ export default async function GroupPage({
         include: { user: true },
         where: { active: true },
       },
-      expenses: {
-        include: {
-          payer: true,
-          splits: { include: { user: { select: { name: true } } } },
-        },
-        orderBy: { date: "desc" },
-      },
       settlements: {
         include: {
           sender: true,
@@ -62,15 +61,40 @@ export default async function GroupPage({
     },
   });
 
-  const totalSpentCents = group?.expenses.reduce(
-    (sum, e) => sum + e.amountCents,
-    0
-  ) ?? 0;
-  const expenseCount = group?.expenses.length ?? 0;
+  const expenseCount = await prisma.expense.count({ where: { groupId } });
+  const expensePageCount = Math.max(1, Math.ceil(expenseCount / expensesPerPage));
+  const currentExpensePage = Math.min(expensePage, expensePageCount);
+  const [balanceExpenses, pageExpenses, expenseTotal] = await Promise.all([
+    prisma.expense.findMany({
+      where: { groupId },
+      select: {
+        id: true,
+        amountCents: true,
+        payerId: true,
+        splits: { select: { userId: true, owedCents: true } },
+      },
+    }),
+    prisma.expense.findMany({
+      where: { groupId },
+      include: {
+        payer: true,
+        splits: { include: { user: { select: { name: true, image: true } } } },
+      },
+      orderBy: [{ date: "desc" }, { id: "desc" }],
+      skip: (currentExpensePage - 1) * expensesPerPage,
+      take: expensesPerPage,
+    }),
+    prisma.expense.aggregate({ where: { groupId }, _sum: { amountCents: true } }),
+  ]);
+
+  const totalSpentCents = expenseTotal._sum.amountCents ?? 0;
 
   const members: GroupMemberInfo[] = group?.members.map((m) => ({
     id: m.userId,
     name: m.user.name,
+    image: m.userId === session.user.id
+      ? session.user.image ?? m.user.image
+      : m.user.image,
     initials: getInitials(m.user.name),
     role: m.role,
     active: m.active,
@@ -82,15 +106,19 @@ export default async function GroupPage({
     date: s.date,
     fromUserId: s.fromUserId,
     fromUserName: s.sender.name,
+    fromUserImage: s.fromUserId === session.user.id
+      ? session.user.image ?? s.sender.image
+      : s.sender.image,
     toUserId: s.toUserId,
     toUserName: s.receiver.name,
     note: s.note,
   })) ?? [];
 
   const allItems = mapGroupToActivityItems(
-    group?.expenses ?? [],
+    pageExpenses,
     settlements,
-    group?.currency ?? "USD"
+    group?.currency ?? "USD",
+    { id: session.user.id, image: session.user.image ?? null },
   );
   const settlementCount = settlements.length;
   const settlementHistory = settlements.map((settlement) => ({
@@ -101,13 +129,14 @@ export default async function GroupPage({
   const memberBalances = members.map((member) => ({
     id: member.id,
     name: member.name,
+    image: member.image,
     balanceCents: calculateUserBalance(
-      group?.expenses ?? [],
+      balanceExpenses,
       settlements,
       member.id,
     ).balanceCents,
   }));
-  const currentUserBalance = calculateUserBalance(group?.expenses ?? [], settlements, session.user.id);
+  const currentUserBalance = calculateUserBalance(balanceExpenses, settlements, session.user.id);
   const debtors = memberBalances.filter((member) => member.balanceCents < 0).map((member) => ({ ...member, amountCents: -member.balanceCents }));
   const creditors = memberBalances.filter((member) => member.balanceCents > 0).map((member) => ({ ...member, amountCents: member.balanceCents }));
   const settlementSuggestions: Array<{ fromUserId: string; fromUserName: string; toUserId: string; toUserName: string; amountCents: number }> = [];
@@ -150,6 +179,8 @@ export default async function GroupPage({
               <ActivityCard
                 items={allItems}
                 expenseCount={expenseCount}
+                expensePage={currentExpensePage}
+                expensePageCount={expensePageCount}
                 settlementCount={settlementCount}
                 groupId={group.id}
               />

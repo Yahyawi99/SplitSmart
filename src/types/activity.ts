@@ -2,6 +2,7 @@ export type ActivityUser = {
   id: string;
   name: string | null;
   initials: string;
+  image: string | null;
 };
 
 export type ExpenseActivityItem = {
@@ -16,7 +17,7 @@ export type ExpenseActivityItem = {
   category?: string | null;
   badge?: string | null;
   splitCount?: number;
-  includedMembers?: { id: string; name: string | null }[];
+  includedMembers?: { id: string; name: string | null; image: string | null }[];
 };
 
 export type SettlementActivityItem = {

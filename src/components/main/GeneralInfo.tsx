@@ -2,12 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { UserAvatar } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { HandCoins, Plus } from "lucide-react";
 import { formatCurrency } from "@/utils/currency";
-import { getInitials } from "@/utils/initials";
-import { getAvatarColor } from "@/utils/avatar-color";
 import { AddExpenseDialog, SettleUpDialog } from "@/components/dialogs";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { GroupMemberInfo } from "@/types/group";
@@ -108,16 +106,12 @@ export function GeneralInfo({
           <div className="flex items-center">
             <div className="flex -space-x-2">
               {members.map((member) => (
-                <Avatar
+                <UserAvatar
                   key={member.id}
+                  src={member.image}
+                  name={member.name}
                   className="h-7 w-7 border-2 border-(--bg-base)"
-                >
-                  <AvatarFallback
-                    className={`${getAvatarColor(member.id)} text-[10px] font-semibold text-white`}
-                  >
-                    {getInitials(member.name)}
-                  </AvatarFallback>
-                </Avatar>
+                />
               ))}
             </div>
             <span className="ml-3 text-(--text-secondary)">

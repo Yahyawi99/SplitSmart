@@ -1,12 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { CategoryAvatar, UserAvatar } from "@/components/shared";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationEllipsis,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
 import {
   SlidersHorizontal,
   Plus,
@@ -16,10 +25,9 @@ import {
   Handshake,
   ChevronRight,
   ChevronDown,
+  Loader2,
 } from "lucide-react";
 import { formatCurrency } from "@/utils/currency";
-import { getInitials } from "@/utils/initials";
-import { getAvatarColor } from "@/utils/avatar-color";
 import type { ActivityItem } from "@/types/activity";
 import { AddExpenseDialog } from "@/components/dialogs";
 
@@ -44,6 +52,8 @@ function resolveIcon(title: string): React.ElementType {
 interface ActivityCardProps {
   items: ActivityItem[];
   expenseCount: number;
+  expensePage: number;
+  expensePageCount: number;
   settlementCount: number;
   loading?: boolean;
   groupId?: string;
@@ -52,11 +62,14 @@ interface ActivityCardProps {
 export function ActivityCard({
   items = [],
   expenseCount = 0,
+  expensePage = 1,
+  expensePageCount = 1,
   settlementCount = 0,
   loading = false,
   groupId,
 }: Partial<ActivityCardProps>) {
   const router = useRouter();
+  const [isPagePending, startPageTransition] = useTransition();
   const [categoryFilter, setCategoryFilter] = useState("");
   const [payerFilter, setPayerFilter] = useState("");
   const [includesFilter, setIncludesFilter] = useState("");
@@ -80,6 +93,15 @@ export function ActivityCard({
   const selectClassName = "h-9 w-full appearance-none rounded-lg border border-(--text-dim)/50 bg-(--bg-active) px-3 pr-9 text-xs text-(--text-primary) outline-none transition focus:border-[#fb923c] focus:ring-2 focus:ring-[#fb923c]/20";
   const dateClassName = "h-9 w-full min-w-0 rounded-lg border border-(--text-dim)/50 bg-(--bg-active) px-3 text-xs text-(--text-primary) outline-none transition focus:border-[#fb923c] focus:ring-2 focus:ring-[#fb923c]/20 [color-scheme:light] dark:[color-scheme:dark]";
   const filterCount = [categoryFilter, payerFilter, includesFilter, fromDate, toDate].filter(Boolean).length;
+  const goToExpensePage = (page: number) => {
+    if (!groupId || page < 1 || page > expensePageCount || page === expensePage) return;
+    startPageTransition(() => router.push(`/groups/${groupId}?expensePage=${page}`));
+  };
+  const visiblePages = expensePageCount <= 5
+    ? Array.from({ length: expensePageCount }, (_, index) => index + 1)
+    : expensePage <= 3
+      ? [1, 2, 3]
+      : Array.from(new Set([1, expensePage - 1, expensePage, Math.min(expensePage + 1, expensePageCount)]));
   if (loading) {
     return (
       <Card className="w-full bg-(--bg-sidebar) border border-(--text-dim)/50 text-primary ring-0 rounded-xl ">
@@ -220,7 +242,12 @@ export function ActivityCard({
       )}
 
       <CardContent className="p-0">
-        <div className="divide-y divide-(--bg-active)">
+        {isPagePending ? (
+          <div role="status" aria-live="polite" className="flex min-h-40 items-center justify-center gap-2 text-sm text-(--text-secondary)">
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            Loading expenses...
+          </div>
+        ) : <div className="divide-y divide-(--bg-active)">
           {filteredItems.length === 0 ? (
             <p className="px-5 py-10 text-center text-sm text-(--text-secondary)">{filterCount ? "No activity matches these filters." : "No activity yet."}</p>
           ) : filteredItems.map((item) => {
@@ -235,13 +262,13 @@ export function ActivityCard({
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 transition-colors hover:bg-(--bg-active)/60 [&::-webkit-details-marker]:hidden">
                 <div className="flex items-center gap-4 flex-1 min-w-0">
-                  <div
-                    className={`flex h-12 w-12 items-center justify-center rounded-xl border border-(--text-dim)/50 bg-(--bg-surface) ${
-                      isSettlement ? "text-emerald-400" : "text-amber-400"
-                    }`}
-                  >
-                    <Icon className="h-6 w-6" strokeWidth={1.5} />
-                  </div>
+                  {isSettlement ? (
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-(--text-dim)/50 bg-(--bg-surface) text-emerald-400">
+                      <Icon className="h-6 w-6" strokeWidth={1.5} />
+                    </div>
+                  ) : (
+                    <CategoryAvatar category={item.category} className="h-12 w-12 rounded-xl" />
+                  )}
 
                   <div className="flex-1 min-w-0 space-y-1">
                     <p className="truncate text-base font-medium text-(--text-primary)">
@@ -250,11 +277,7 @@ export function ActivityCard({
                     <div className="flex items-center gap-2.5 text-sm text-(--text-secondary)">
                       {user && (
                         <>
-                          <Avatar className={`h-6 w-6 ${getAvatarColor(user.id)}`}>
-                            <AvatarFallback className="text-[11px] font-bold text-white">
-                              {user.initials || getInitials(user.name)}
-                            </AvatarFallback>
-                          </Avatar>
+                          <UserAvatar src={user.image} name={user.name} className="h-6 w-6" />
                           <span className="font-medium text-(--text-primary)">
                             {user.name}
                           </span>
@@ -303,14 +326,52 @@ export function ActivityCard({
                     <div><p className="text-xs text-(--text-muted)">Category</p><p className="mt-1 capitalize text-(--text-primary)">{item.category || "Uncategorized"}</p></div>
                     <div><p className="text-xs text-(--text-muted)">Split method</p><p className="mt-1 capitalize text-(--text-primary)">{item.badge || "Equal"}</p></div>
                     <div><p className="text-xs text-(--text-muted)">Shared with</p><p className="mt-1 text-(--text-primary)">{item.splitCount ?? 0} members</p></div>
-                    <div className="col-span-2 sm:col-span-3"><p className="text-xs text-(--text-muted)">Included members</p><div className="mt-2 flex flex-wrap gap-2">{item.includedMembers?.length ? item.includedMembers.map((member) => <span key={member.id} className="inline-flex items-center gap-1.5 rounded-full border border-(--text-dim)/30 bg-(--bg-sidebar) px-2.5 py-1 text-xs text-(--text-primary)"><Avatar className={`h-5 w-5 ${getAvatarColor(member.id)}`}><AvatarFallback className="text-[9px] font-semibold text-white">{getInitials(member.name)}</AvatarFallback></Avatar>{member.name || "Unknown member"}</span>) : <span className="text-(--text-primary)">No members listed</span>}</div></div>
+                    <div className="col-span-2 sm:col-span-3"><p className="text-xs text-(--text-muted)">Included members</p><div className="mt-2 flex flex-wrap gap-2">{item.includedMembers?.length ? item.includedMembers.map((member) => <span key={member.id} className="inline-flex items-center gap-1.5 rounded-full border border-(--text-dim)/30 bg-(--bg-sidebar) px-2.5 py-1 text-xs text-(--text-primary)"><UserAvatar src={member.image} name={member.name} className="h-5 w-5" />{member.name || "Unknown member"}</span>) : <span className="text-(--text-primary)">No members listed</span>}</div></div>
                   </>}
                 </div>
               </details>
             );
           })}
-        </div>
+        </div>}
       </CardContent>
+      {expensePageCount > 1 && groupId && (
+        <Pagination className="mx-0 w-full border-t border-(--text-dim)/25 px-5 py-3">
+          <PaginationContent className="flex-wrap justify-center gap-1">
+            <PaginationItem>
+              <PaginationPrevious
+                href={`/groups/${groupId}?expensePage=${expensePage - 1}`}
+                aria-disabled={expensePage <= 1 || isPagePending}
+                tabIndex={expensePage <= 1 || isPagePending ? -1 : undefined}
+                className={expensePage <= 1 || isPagePending ? "pointer-events-none opacity-50" : "cursor-pointer"}
+                onClick={(event) => { event.preventDefault(); goToExpensePage(expensePage - 1); }}
+              />
+            </PaginationItem>
+            {visiblePages.map((page, index) => (
+              <PaginationItem key={page}>
+                {index > 0 && page - visiblePages[index - 1] > 1 && <PaginationEllipsis />}
+                <PaginationLink
+                  href={`/groups/${groupId}?expensePage=${page}`}
+                  isActive={page === expensePage}
+                  aria-label={`Go to page ${page}`}
+                  onClick={(event) => { event.preventDefault(); goToExpensePage(page); }}
+                  className={isPagePending ? "pointer-events-none opacity-50" : "cursor-pointer"}
+                >
+                  {page}
+                </PaginationLink>
+              </PaginationItem>
+            ))}
+            <PaginationItem>
+              <PaginationNext
+                href={`/groups/${groupId}?expensePage=${expensePage + 1}`}
+                aria-disabled={expensePage >= expensePageCount || isPagePending}
+                tabIndex={expensePage >= expensePageCount || isPagePending ? -1 : undefined}
+                className={expensePage >= expensePageCount || isPagePending ? "pointer-events-none opacity-50" : "cursor-pointer"}
+                onClick={(event) => { event.preventDefault(); goToExpensePage(expensePage + 1); }}
+              />
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
+      )}
       {groupId && <AddExpenseDialog open={expenseOpen} onOpenChange={setExpenseOpen} initialGroupId={groupId} onSaved={() => router.refresh()} />}
     </Card>
   );

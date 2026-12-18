@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/dialog";
 import { useAuth } from "@/context/AuthProvider";
 import { updateUserProfile } from "@/services/auth/auth-service";
+import { UserAvatar } from "@/components/shared";
 import { themeOptions } from "@/constants/theme-options";
 
 type SettingsTab = "general" | "user";
@@ -176,17 +177,7 @@ export function SettingsDialog({
               {isEditing && !isGuest ? (
                 <form onSubmit={handleSaveProfile} className="space-y-4">
                   <div className="flex flex-col items-center gap-3">
-                    {image ? (
-                      <img
-                        src={image}
-                        alt={name || "Avatar preview"}
-                        className="h-16 w-16 shrink-0 rounded-full border border-(--text-dim) object-cover"
-                      />
-                    ) : (
-                      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-(--accent-btn)/30 bg-(--accent-btn)/25 text-sm font-semibold text-(--accent-btn)">
-                        {name ? name.slice(0, 2).toUpperCase() : "?"}
-                      </div>
-                    )}
+                    <UserAvatar src={image} name={name} className="h-16 w-16 shrink-0 border border-(--text-dim)" />
                   </div>
 
                   <div className="space-y-3">
@@ -260,21 +251,7 @@ export function SettingsDialog({
                       </button>
                     )}
 
-                    {user?.image && !isGuest ? (
-                      <img
-                        src={user.image}
-                        alt={user.name}
-                        className="h-16 w-16 shrink-0 rounded-full border border-(--text-dim) object-cover"
-                      />
-                    ) : (
-                      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-(--accent-btn)/30 bg-(--accent-btn)/25 text-sm font-semibold text-(--accent-btn)">
-                        {isGuest
-                          ? "GU"
-                          : user?.name
-                            ? user.name.slice(0, 2).toUpperCase()
-                            : "?"}
-                      </div>
-                    )}
+                    <UserAvatar src={isGuest ? undefined : user?.image} name={user?.name} className="h-16 w-16 shrink-0 border border-(--text-dim)" />
 
                     <div className="text-center">
                       <div className="flex items-center justify-center gap-2">
