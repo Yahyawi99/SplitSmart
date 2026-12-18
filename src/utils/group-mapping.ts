@@ -1,5 +1,5 @@
 import { getInitials } from "@/utils/initials";
-import type { ActivityItem } from "@/types/activity";
+import type { ExpenseActivityItem } from "@/types/activity";
 import type { UserBalanceSummary } from "@/types/group";
 
 function formatDate(date: Date): string {
@@ -10,7 +10,7 @@ function formatDate(date: Date): string {
   });
 }
 
-export function mapGroupToActivityItems(
+export function mapGroupExpensesToActivityItems(
   expenses: readonly {
     id: string;
     description: string;
@@ -23,21 +23,9 @@ export function mapGroupToActivityItems(
     payer: { name: string | null; image: string | null };
     splits: readonly { userId: string; owedCents: number; user: { name: string | null; image: string | null } }[];
   }[],
-  settlements: readonly {
-    id: string;
-    amountCents: number;
-    date: Date;
-    fromUserId: string;
-    fromUserName: string | null;
-    fromUserImage: string | null;
-    toUserId: string;
-    toUserName: string | null;
-    note: string | null;
-  }[],
-  groupCurrency: string,
   currentUser?: { id: string; image: string | null },
-): ActivityItem[] {
-  const expenseItems: ActivityItem[] = expenses.map((e) => ({
+): ExpenseActivityItem[] {
+  return expenses.map((e) => ({
     id: e.id,
     type: "expense",
     title: e.description,
@@ -63,29 +51,7 @@ export function mapGroupToActivityItems(
         ? currentUser.image ?? split.user.image
         : split.user.image,
     })),
-  }));
-
-  const settlementItems: ActivityItem[] = settlements.map((s) => ({
-    id: s.id,
-    type: "settlement",
-    title: `${s.fromUserName ?? "Unknown"} paid ${s.toUserName ?? "Unknown"}`,
-    user: {
-      id: s.fromUserId,
-      name: s.fromUserName,
-      initials: getInitials(s.fromUserName),
-      image: s.fromUserId === currentUser?.id
-        ? currentUser.image ?? s.fromUserImage
-        : s.fromUserImage,
-    },
-    date: formatDate(s.date),
-    dateISO: s.date.toISOString().slice(0, 10),
-    amountCents: s.amountCents,
-    currency: groupCurrency,
-  }));
-
-  return [...expenseItems, ...settlementItems].sort(
-    (a, b) => b.dateISO.localeCompare(a.dateISO),
-  );
+  })).sort((a, b) => b.dateISO.localeCompare(a.dateISO));
 }
 
 export function calculateUserBalance(
